@@ -1,0 +1,479 @@
+/* Settings Window Styles */
+hr {
+    border: none;
+    height: 0.1vh;  
+    background-color: #737373;
+    border-radius: 0.5vh; 
+    margin: 0.5vh 0;
+}
+
+
+.no-scroll {
+    overflow: hidden;
+}
+
+.close-icon {
+    float: right;
+    width: 1.2vw;  
+    height: auto; 
+    cursor: pointer; 
+    margin: 0.5vh -0.5vw;
+}
+
+.window-content {
+    padding: 1vh 1.5vw; 
+    border: 1px solid #888;
+    width: 100%; 
+    max-width: 35vw;  
+    max-height: 90vh; 
+    overflow-y: auto; 
+    border-radius: 2vh; 
+    left: 50%; 
+    top: 50%; 
+    transform: translate(-50%, -50%); 
+    margin: auto;
+    background-color: #fefefe;
+    position: absolute; 
+    overflow: hidden;
+}
+
+.window-content h3 {
+    margin: 0.5vh 0vw; 
+    font-family: bubblebody;
+    color: #737373;
+    text-align: center; 
+}
+
+
+.settings-container {
+    gap: 1vh;  
+    margin: 1vh 0vw;
+    display: flex;  
+    flex-direction: column; 
+    flex-wrap: wrap;
+    align-items: stretch;
+    position: relative; 
+}
+
+.settings-container h5 {
+    font-family: poppins-regular;
+    color: #737373;
+    margin-bottom: 0vh;
+    margin-top: 0vh;
+    padding: 0;
+    margin-left: 1vw;
+}
+
+
+.settings-container p {
+    font-family: poppins-light;
+    color: #737373; 
+    font-size: 1.1rem;
+    margin-top: 1vh;
+}
+
+.settings-container h4 {
+    font-family: poppins-semibold;
+    color: #737373;
+    margin-bottom: 0vh;
+    margin-top: 0vh;
+    padding: 0;
+}
+
+.settings-options {
+    display: flex;  
+    justify-content: space-around;  
+    align-items: flex-start; 
+    margin-bottom: 1.5vh; 
+}
+
+.setting-item {   
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.time-select {
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    background-color: #f2f2f2;
+    border-radius: 5px;
+    border: none;
+    padding: 5px;
+    text-align: center;
+    font-size: 0.9rem;
+    color: #737373;
+    cursor: pointer;
+    align-items: center;
+    justify-content: center;
+    width: 4vw;
+    height: 5vh;
+}
+
+
+.time-select:focus {
+    outline: none; 
+    border-color: #737373; 
+    box-shadow: 0 0 5px rgba(115, 115, 115, 0.5); 
+}
+
+.vs-label{
+  margin-top: 4vh;
+}
+
+.color-boxes {
+    display: flex; 
+    flex: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 1vw; 
+    margin-top: 1vh;
+    margin-right: 0vw;
+}
+
+.color-box {
+    width: 4vw;
+    height: 6vh;
+    cursor: pointer;
+    transition: border-color 0.3s;
+    border-radius: 100px;
+}
+
+.color-box.selected {
+    border: 3px solid rgba(53, 150, 148, 0.5); /* Apply a solid green border to indicate the active theme */
+    box-shadow: 0 0 10px rgba(53, 150, 148, 0.5); /* Optional: Adds a glowing effect for better visibility */
+}
+
+
+
+.color-box:hover {
+    transform: scale(1.1); 
+}
+
+.theme-1 {
+    background: linear-gradient(to bottom, #ffcfb3, #b7e0ff);
+}
+
+.theme-2 {
+    background: linear-gradient(to left, #ffcfb3, #fff5cd); 
+}
+
+.theme-3 {
+    background: linear-gradient(to bottom, #b7e0ff, #fff5cd);
+}
+
+.theme-4 {
+    background: linear-gradient(to bottom, #e78f81, #b7e0ff);
+}
+
+.theme-5 {
+    background: radial-gradient(circle, #f8b3b6, #b8e0ff);
+}
+
+
+.changes-button-container {
+    flex: 1 1 100%; /* Ensure it spans the full width */
+    display: flex; /* Flex container for buttons */
+    justify-content: flex-end; /* Align buttons to the right */
+    gap: 1vw;
+    margin-top:3vh;
+    padding: 0vh;
+}
+
+.apply-changes-btn {
+    padding: 1vh 0.5vw;
+    background-color: #e78f82; 
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 0.8rem;
+    transition: transform 0.3s ease;
+}
+
+/* Button click effect */
+.apply-changes-btn:active {
+    transform: scale(0.90);
+}
+
+.reset-changes-btn {
+    padding: 1vh 0.5vw;
+    color: #737373;          
+    background-color: #ccc;   
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 0.8rem;
+    transition: transform 0.3s ease;
+}
+
+/* Cancel Changes Button on click (scale effect) */
+.reset-changes-btn:active {
+    transform: scale(0.90);
+}
+
+/* Disabled button appearance */
+.changes-button-container button:disabled {
+    cursor: not-allowed;        /* Show the disabled cursor */
+    pointer-events: none;       /* Prevent clicks */
+    opacity: 0.6;               /* Make the button slightly transparent */
+}
+
+.conflict-notification,
+.reset-successfully-notification,
+.updated-successfully-notification {
+    position: fixed;
+    top: 5%;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: rgba(231, 143, 129, 0.8); /* Green background */
+    color: white;
+    padding: 0.5vh 1vw;
+    border-radius: 5px;
+    font-size: 1rem;
+    z-index: 1000;
+    transition: opacity 0.5s ease-out;
+    font-family: poppins-semibold;
+    justify-content: center;
+    display: flex;
+    align-items: center;
+    text-align: center;
+}
+
+@media (max-width: 1200px){
+
+    .window-content {
+        max-width: 35vw;  
+    }
+
+    .settings-container h4{
+        font-size: 1.4rem;
+    }
+
+    .settings-container h5{
+        font-size: 1.3rem;
+    }
+
+    .settings-container p {
+        font-size: 1.1rem;
+        margin: 0vh 0vw;
+    }
+
+    .time-select {
+        padding: 0.5vh 1vw;
+        font-size: 0.9rem;
+        width: 4vw;
+        height: 3vh;
+        margin-top: 0.5vh;
+    }
+
+    .color-box {
+        cursor: pointer;
+        transition: border-color 0.3s;
+    }
+
+}
+
+@media (max-width: 1024px) and (orientation: landscape){
+
+    hr {
+        margin: 0vh 0.5vw;
+    }
+    .window-content h3{
+        font-size: 1.4rem;
+    }
+    .settings-container { 
+        gap: 1vh;  
+        margin-top: 1vh; 
+        margin-bottom: 1vh;
+    }
+
+    .settings-container h5 {
+        font-size: 1rem;
+        margin-bottom: 1vh;
+        margin-top: 0vh;
+    }
+
+    .settings-container h4 {
+        font-size: 1.1rem;
+    }
+    .settings-container p {
+        font-size: 0.9rem;
+        margin: 0vh 0vw;
+    }
+
+    .settings-options {
+        margin-bottom: 2vh; 
+
+    }
+
+    .time-select {
+        padding: 0.5vh 1vw;
+        font-size: 0.9rem;
+        width: 5vw;
+        height: 4vh;
+        margin-top: 1.5vh;
+    }
+
+    .color-boxes {
+        gap: 1vw; 
+        margin-top: 1vh;
+        margin-right: 0vw;
+    }
+
+}
+
+@media (max-width: 1024px) and (orientation: portrait){
+    hr {
+        margin: 0vh 0.5vw;
+    }
+    .close-icon {
+        width: 1.5vw;  
+        margin: 0;
+    }
+    .window-content {
+        padding: 1vh;
+        max-width: 45vw;
+    }
+
+    .window-content h3{
+        font-size: 1.4rem;
+    }
+    .settings-container { 
+        margin-top: 0vh; 
+        margin-bottom: 1vh;
+        flex-direction: column;  
+        padding: 0 1vw;
+    }
+
+    .settings-container h5 {
+        font-size: 1.2rem;
+        margin-bottom: 1vh;
+        margin-top: 0vh;
+    }
+
+    .settings-container h4{
+        font-size: 1.3rem;
+        margin-top: 1vh;
+    }
+
+    .settings-container p {
+        font-size: 1.1rem;
+        margin: 0vh 0vw;
+    }
+
+    .settings-options {
+        margin-bottom: 0vh; 
+
+    }
+
+    .time-select {
+        padding: 0.5vh 1vw;
+        font-size: 0.9rem;
+        width: 7vw;
+        height: 3vh;
+        margin-top: 0.5vh;
+    }
+
+    .color-boxes {
+        gap: 2vw; 
+        margin-top: 0.5vh;
+    }
+
+    .color-box {
+        width: 5.5vw;
+        height: 4vh;
+        cursor: pointer;
+        transition: border-color 0.3s;
+    }
+
+    .changes-button-container {
+        margin-top: 1vh;
+    }
+    .apply-changes-btn,
+    .reset-changes-btn {
+        padding: 1vh 0.5vw;
+        font-size: 0.8rem;
+    }
+
+}
+
+
+@media (max-width: 480px){
+    .conflict-notification,
+    .reset-successfully-notification,
+    .updated-successfully-notification{
+        top: 7%;
+        font-size: 0.7rem;
+    }
+    
+    hr {
+        margin: 0vh 0.5vw;
+    }
+    .close-icon {
+        width: 2vw;  
+        margin-top: 0;
+    }
+    .window-content {
+        max-width: 85vw;  
+        max-height: 90vh;  
+    }
+
+    .window-content h3{
+        font-size: 1rem;
+    }
+    .settings-container { 
+        gap: 1vh;  
+        margin-top: 1vh; 
+        margin-bottom: 1vh;
+        flex-direction: column;  
+    }
+
+    .settings-container h5 {
+        font-size: 0.8rem;
+        margin-bottom: 0vh;
+        margin-top: 0vh;
+        margin-left: 2vw;
+    }
+
+    .settings-container p {
+        font-size: 0.7rem;
+        margin: 0vh 0vw;
+    }
+
+    .settings-options {
+        margin-bottom: 1vh; 
+        margin-top: 0vh;
+    }
+
+    .settings-container h4 {
+        font-size: 0.9rem;
+        margin-top: 0vh;
+    }
+
+    .time-select {
+        padding: 0.5vh 1vw;
+        font-size: 0.6rem;
+        width: 9vw;
+        height: 3vh;
+    }
+
+    .color-boxes {
+        gap: 3vw; 
+        margin-top: 0vh;
+    }
+
+    .color-box {
+        width: 9.5vw;
+        height: 4.5vh;
+        cursor: pointer;
+        transition: border-color 0.3s;
+    }
+    .apply-changes-btn,
+    .reset-changes-btn {
+        padding: 1vh 0.5vw;
+        font-size: 0.6rem;
+    }
+}

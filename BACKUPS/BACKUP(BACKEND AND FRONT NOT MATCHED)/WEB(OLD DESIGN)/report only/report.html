@@ -1,0 +1,112 @@
+<link rel="stylesheet" href="assets/styles/report-styles.css">
+<script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
+
+<div id="reportWindow" class="window">
+
+  <div class="report-container">
+
+     <span class="close" onclick="closeWindow('reportWindow')">
+          <img src="assets/images/close.png" alt="Close" class="close-icon">
+      </span>
+
+    <div class="tab-buttons">
+      <button class="tab-button active" id="summary-tab">Summary</button>
+      <button class="tab-button" id="detail-tab">Detail</button>
+    </div>
+
+    <div class="tab-content" id="summary-content">
+
+        <h6>Progress Report</h6>
+        <hr />
+      
+        <div class="progress-cards">
+          <div class="progress-card">
+            
+            <img src="assets/images/hours-focused-icon.png" alt="hours focused" class="icon">
+
+              <div class="progress-info">
+                <p>0</p>
+                <p>Hours Focused</p>
+              </div>
+
+          </div>
+          
+          <div class="progress-card">
+
+            <img src="assets/images/days-accessed-icon.png" alt="days accessed" class="icon">
+
+              <div class="progress-info">
+                <p>0</p>
+                <p>Days Accessed</p>
+              </div>
+
+          </div>
+
+          <div class="progress-card">
+
+            <img src="assets/images/day-streak-icon.png" alt="day streak" class="icon">
+
+              <div class="progress-info">
+                <p>0</p>
+                <p>Day Streak</p>
+              </div>
+
+          </div>
+        </div>
+
+
+          <h6>Mood Summary</h6>
+          <hr>
+              
+            <div class="mood-tabs">
+                <button class="mood-tab active" id="daily-tab">Daily</button>
+                <button class="mood-tab" id="weekly-tab">Weekly</button>
+                <button class="mood-tab" id="monthly-tab">Monthly</button>
+            </div>
+
+            <div class="mood-chart" id="mood-chart">
+            </div>
+    </div>
+
+    <div class="tab-content" id="detail-content" style="display: none;">
+          <h6>Mood Detail</h6>
+          <hr>
+
+          <div class="filter-section">
+              <button class="filter-button">🔍  Filter</button>
+              
+              <label>
+                Start Date:
+                  <input type="date" class="filter-date" value="2024-12-31">
+              </label>
+
+              <label>
+                End Date:
+                  <input type="date" class="filter-date" value="2025-01-15">
+              </label>
+          </div>
+
+          <table class="table detail-table">
+        
+              <thead>
+                <tr>
+                  <th>DATE</th>
+                  <th>TIME</th>
+                  <th>MOOD</th>
+                  <th>TASK</th>
+                </tr>
+              </thead>
+
+              <tbody>
+                <tr>
+                  <td colspan="4" class="no-data">No data available</td>
+                </tr>
+              </tbody>
+
+          </table>
+
+    </div>
+  </div>
+</div>
+
+<script src="assets/script/report-script.js"></script>

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Moodoro: A platform to manage your moods and tasks!">
+    <meta name="keywords" content="mood, settings, report, user">
+    <title>Moodoro - Log in</title>
+    <link rel="stylesheet" href="assets/styles/login-styles.css">
+    <style>
+        .error-message {
+            color: red;
+            font-family: poppins-light;
+            font-size: 14px;
+            margin-top: 5px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="header"> 
+        <div class="moodoro">moodoro</div> 
+    </div>
+
+    <div class="login-container">
+        <div class="login-box">
+            <div class="login-header">
+                <img src="assets/images/logreg-icon.png" alt="User Icon" class="user-icon">
+                <h2>Login</h2>
+                <hr>
+            </div>
+            
+            <form class="login-form" id="loginForm" method="POST" action="./assets/php/login.php">
+                <div class="input-group">
+                    <label class="email">Email Address</label>
+                    <input type="email" name="email" id="email" required>
+                </div>
+                <div class="input-group">
+                    <label class="email">Password</label>
+                    <div class="input-icon-wrapper">
+                        <input type="password" name="password" id="loginPassword" required>
+                        <img src="assets/images/eye-icon-hidden-w.png" class="eye-icon" onclick="togglePasswordVisibility('loginPassword', this)">
+                    </div> 
+                </div>
+
+                <button type="submit" class="login-btn">Login</button>
+                <p class="switch">Don't have an account? <a href="registration.html">Create one</a></p>
+            </form>
+
+            <div id="error-message" class="error-message" style="display: none;"></div>
+        </div>
+    </div>
+
+    <script src="./assets/script/login.js"></script>
+<script>
+    function togglePasswordVisibility(inputId, iconElement) {
+        const passwordInput = document.getElementById(inputId);
+
+        if (passwordInput.type === "password") {
+            passwordInput.type = "text"; // Show the password
+            iconElement.src = "assets/images/eye-icon-w.png"; // Change to visible eye icon
+        } else {
+            passwordInput.type = "password"; // Hide the password
+            iconElement.src = "assets/images/eye-icon-hidden-w.png"; // Change to hidden eye icon
+        }
+    }
+
+    // Simulate login validation and redirect to main.php
+        function handleLogin(event) {
+            event.preventDefault(); // Prevent form submission
+
+            // Here you can add any validation, but for simplicity, we will just redirect
+            window.location.href = "main.php"; // Redirect to main page after successful login
+        }
+</script>
+</body>
+</html>
+

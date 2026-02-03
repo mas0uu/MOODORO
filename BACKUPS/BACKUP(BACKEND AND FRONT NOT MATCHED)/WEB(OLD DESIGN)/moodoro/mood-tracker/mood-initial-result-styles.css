@@ -1,0 +1,148 @@
+@font-face {
+    font-family: bubblebody;
+    src: url(fonts/font.ttf);
+}
+
+@font-face {
+    font-family: poppins-light;
+    src: url(fonts/Poppins-Light.ttf);
+}
+
+@font-face {
+    font-family: poppins-regular;
+    src: url(fonts/Poppins-Regular.ttf);
+}
+
+@font-face {
+    font-family: poppins-thin;
+    src: url(fonts/Poppins-Thin.ttf);
+}
+
+@font-face {
+    font-family: poppins-semibold;
+    src: url(fonts/Poppins-SemiBold.ttf);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: linear-gradient(to bottom, #b7e0ff, #fff5cd);
+    background-attachment: fixed;
+}
+
+/**mood initial result**/
+.mood-initial-result-window {
+    position: fixed;
+    z-index: 1;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(0, 0, 0, 0.4);
+}
+
+.mood-initial-result-window-content {
+    background-color: rgba(254, 254, 254, 0.85);  
+    border: 1px solid #888;
+    width: 70vw;
+    height: 76vh;
+    overflow-y: hidden;
+    border-radius: 20px;
+    position: absolute;
+    left: 50%;
+    top: 45%;
+    transform: translate(-50%, -50%);
+    display: flex;
+    flex-direction: row;  
+    justify-content: flex-start;
+    align-items: center; 
+}
+
+.mood-initial-result-photo {
+    max-width: 50vw;
+    max-height: 80vh;
+    border-radius: 10px;
+}
+
+
+.result-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex: 1;
+}
+
+.mood-initial-result-icon{
+    width: 15vw;
+    height: auto;
+    margin: 1vh 2vw;
+}
+
+.result-container h1 {
+    font-family: bubblebody;
+    color: rgb(231, 143, 129);
+    margin-right: 2vw;
+    margin-left: 2vw;
+    text-align: center;
+    justify-content: center;
+    height: 100%;
+    line-height: 1.6;
+}
+
+.result-container h2 {
+    font-family: bubblebody;
+    color: #737373;
+    margin-bottom: 0.5vh;
+    line-height: 1.5;
+    margin-right: 2vw;
+    margin-left: 2vw;
+    text-align: center;
+    justify-content: center;
+    height: 100%;
+}
+
+.button-group {
+    position: absolute;  /* Position the button group outside */
+    bottom: 7vh; 
+    display: flex;
+    justify-content: center;
+    gap: 1vw;
+}
+
+button:active{
+    transform: scale(0.90); /* Slightly reduces size for press effect */
+}
+
+#saveButton {
+    padding: 1vh 2vw; 
+    font-size: 1.5rem;
+    font-family: poppins-semibold;
+    color: rgb(231, 143, 129);
+    background-color: white;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    display: flex;
+    transition: transform 0.3s ease;
+}
+
+#againButton {
+    padding: 1vh 2vw; 
+    font-size: 1.5rem;
+    font-family: poppins-semibold;
+    color: rgb(231, 143, 129);
+    background-color: white;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    display: flex;
+    transition: transform 0.3s ease;
+}
+

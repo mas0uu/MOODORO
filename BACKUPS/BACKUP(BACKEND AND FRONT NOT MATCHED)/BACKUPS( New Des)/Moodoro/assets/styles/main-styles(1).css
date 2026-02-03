@@ -1,0 +1,542 @@
+@font-face {
+    font-family: bubblebody;
+    src: url(../fonts/font.ttf);
+}
+
+@font-face {
+    font-family: poppins-light;
+    src: url(../fonts/Poppins-Light.ttf);
+}
+
+@font-face {
+    font-family: poppins-regular;
+    src: url(../fonts/Poppins-Regular.ttf);
+}
+
+@font-face {
+    font-family: poppins-thin;
+    src: url(../fonts/Poppins-Thin.ttf);
+}
+
+@font-face {
+    font-family: poppins-semibold;
+    src: url(../fonts/Poppins-SemiBold.ttf);
+}
+
+body {
+    background: linear-gradient(to bottom, #b7e0ff, #fff5cd);
+    background-attachment: fixed;
+    line-height: 1.6;
+    font-size: 1.4rem;  
+    overflow: hidden;
+}
+body.theme-1 {
+    background: linear-gradient(to bottom, #ffcfb3, #b7e0ff);
+    background-attachment: fixed;
+}
+
+body.theme-2 {
+    background: linear-gradient(to left, #ffcfb3, #fff5cd); 
+    background-attachment: fixed;
+}
+
+body.theme-3 {
+    background: linear-gradient(to bottom, #b7e0ff, #fff5cd);
+    background-attachment: fixed;
+}
+
+body.theme-4 {
+    background: linear-gradient(to bottom, #e78f81, #b7e0ff); 
+    background-attachment: fixed;
+}
+
+body.theme-5 {
+    background-color: #DC3545; /* pending */
+    background-attachment: fixed;
+}
+
+/** NAVIGATION BAR **/
+
+nav{
+    margin-right: 8%; 
+    margin-top: 1%;
+}
+nav ul {
+    list-style: none;
+    padding: 0;
+    align-items: center;  
+    display: inline-flex;
+
+}
+nav ul li {
+    margin: 1% 10%;
+     
+}     
+
+nav ul li img {
+    width: clamp(1.5rem,4vw,2rem);
+    vertical-align: middle;
+    height: auto; 
+    cursor: pointer; 
+    transition: transform 0.3s;
+}
+
+nav ul li img:hover {
+    transform: scale(1.5); 
+}
+
+* {
+    box-sizing: border-box;
+}
+
+
+.header {
+    display: flex;
+    align-items: center; 
+    justify-content: space-between; 
+    padding: 0vh; 
+}
+
+.moodoro{
+    font-size: 2.5rem;
+    color: white;
+    margin: 1% 3%;
+    font-family: bubblebody;
+}
+
+.main-container{
+    display: flex; 
+    justify-content: center;
+    overflow-y: hidden;
+    height: 100vh;
+    width: 100vw;
+    margin: 0;
+}
+
+.container {
+    margin-top: 2%; 
+    margin-bottom: 0vh;
+    display: flex; 
+    justify-content: center;
+    width: 80vw; 
+    height: 75%;
+    padding: 0vh; 
+    box-sizing: border-box; 
+    gap: 1vw;
+}
+
+/** TIMER BOX **/
+.left-column {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    flex: 5;
+    padding: 2vh 0vw;  
+    margin: 0;
+    height: 100%;
+    width: 100vw;
+    position: relative;
+    transition: width 0.3s; 
+    border-radius: 20px; 
+    background-color: rgba(231, 143, 129, 0.5);
+}
+
+/**short break, long break, pomodoro**/
+.menu {
+    display: flex;
+    justify-content: center; 
+    position: absolute;
+    top: 5vh;
+    width: 100%;
+}
+
+.menu-item {
+    font-family: poppins-regular;
+    color: white; 
+    background-color: transparent;
+    border: none;
+    padding: 1vh 2vw;  
+    margin: 0 1%; 
+    cursor: pointer;
+    transition: background-color 0.3s, color 0.3s;
+    font-size: 1.5rem;
+    border-radius: 0.5vh; 
+}
+
+.menu-item:hover {
+    background-color: rgba(231, 143, 129, 0.5);
+    color: white;
+    border-radius: 1.5vh;
+}
+
+.active {
+    color: white; 
+    background-color: rgba(231, 143, 129, 0.7); 
+    border-radius: 1.5vh;
+}
+
+.timer {
+    font-family: poppins-semibold;
+    font-size: clamp(12rem, 15vw, 15rem); 
+    text-align: center; 
+    align-items: center;
+    color: white;
+    margin-top: -10vh;
+    margin-bottom: 1vh;
+}
+
+.time-labels {
+    display: flex;
+    justify-content: center; 
+    align-items: center;
+    gap: 12vw;  
+    color: white; 
+    font-size: clamp(1.5rem, 8vw, 1.7rem);  
+    text-align: center;
+    margin-top: -7vh;
+    margin-bottom: 1vh;
+}
+
+.minutes, .seconds {
+    font-family: poppins-light; 
+}
+
+.left-column .button-container {
+    display: flex; 
+    justify-content: center;  
+    align-items: center; 
+    gap: 1vw; 
+    bottom: 2%;
+    width: 100%;
+    position: absolute; 
+}
+
+.start-button {
+    padding: 1vh 0vw;  
+    width: 15vw;
+    font-size: 2rem;  
+    color: rgb(231, 143, 129);
+    background-color: white;
+    border: none;
+    border-radius: 10px; 
+    cursor: pointer;
+    transition: background-color 0.3s;
+    margin-top: 1vh; 
+    margin-bottom: 2vh; 
+    font-family: poppins-semibold;
+}
+
+.start-button:hover {
+    background-color: rgba(231, 143, 129, 0.9);
+    color: white;
+}
+
+.cancel-button {
+    font-size: 1.5rem;
+    color: white;
+    font-family: poppins-semibold;
+    display: none;  
+    position: absolute; 
+    left: 12vw;
+    padding: 0;
+    border: none;
+    background-color: transparent; 
+    cursor: pointer;    
+}
+
+.cancel-button:hover {
+    transform: scale(1.05);
+}
+
+/**tasks,calendar**/
+.right-column {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: 2vh; 
+    margin:0;
+    min-width: 24vw;
+    height: 100%;
+    position: relative;
+    border-radius: 20px; 
+    background-color: rgba(231, 143, 129, 0.5);
+}
+
+/**global**/
+.window {
+    display: none; 
+    position: fixed;
+    z-index: 1; 
+    left: 0;
+    top: 0;
+    width: 100%; 
+    height: 100%; 
+    background-color: rgba(0, 0, 0, 0.4); 
+}
+
+#moodDetectionNotice, #moodCaptureWindow {
+    transition: opacity 0.3s ease-in-out;
+}
+
+/**END**/
+
+@media (max-width: 1109px)  {
+
+    .menu-item {
+        font-size: 1.3rem;
+    }
+}
+@media (max-width: 1024px) and (orientation: landscape)  {
+
+    .moodoro {
+        font-size: 1.7rem;
+    }
+    .container{
+        margin-top: 1vh;
+    }
+    .menu{
+        margin-top: 4vh;
+        width: 100%;
+    }
+    .menu-item {
+        font-size: clamp(0.8rem, 2.5vw, 1.2rem);
+    }
+    .timer{
+        font-size: clamp(7.5rem, 40vw, 10.5rem);
+        margin-top: -1vh;
+    }
+    .time-labels{
+        font-size: clamp(0.9rem,20vw,1.2rem);
+        margin-bottom: 3 vh;
+        margin-top:-7vh;
+    }
+     .left-column .start-button{
+        width: 40%;
+        font-size: 1.2rem;
+    }
+    .left-column .cancel-button{
+        left:8vw;
+        font-size: 1rem;
+    }
+
+    .right-column{
+        width: 100%;
+        height: 100%;
+    }
+}
+
+@media (max-width: 1024px) and (orientation: portrait)  {
+    /* For mobile screens */
+
+     * {
+        margin: 0;
+        padding: 0;
+    }
+
+    body {
+        width: 100%;
+        height: 100%;
+        overflow-y: hidden;
+        overflow-x: hidden;
+        background-color: blue;
+    }
+    .header{
+        margin-bottom: 2vh;
+    }
+    .moodoro {
+        position: fixed;
+        top: 2.7%;
+        left: 6%;
+        font-size: 1.5rem;
+    }
+
+    nav{
+        position: fixed;
+        top: 3%;
+        right: 6%;
+    }
+
+    .main-container{
+        align-items: center;
+        justify-content: center;
+    }
+
+    .container{
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+        width: 70%;
+        height: 80%;
+        gap: 1vh;
+    }
+
+    .left-column{
+        padding: 0;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        height: 100%;
+    }
+
+    .menu{
+        top: 3vh;
+        width: 100%;
+    }
+
+    .menu-item {
+        font-size: clamp(0.8rem, 2.5vw, 1.2rem);
+    }
+
+
+    .timer{
+        margin-top: 5vh;
+        font-size: clamp(7.5rem, 40vw, 10.5rem);
+    }
+
+    .time-labels{
+        gap: 15vw;
+        font-size: clamp(0.9rem,20vw,1.2rem);
+        margin-bottom: 3 vh;
+        margin-top: -5vh;
+    }
+
+    .left-column .button-container{
+        position: relative;
+        bottom: 1%;
+    }
+
+    .left-column .start-button{
+        width: 40%;
+        font-size: 1.2rem;
+    }
+    .left-column .cancel-button{
+        left:8vw;
+        font-size: 1rem;
+    }
+
+    .right-column{
+        padding: 1vh 3vw;
+        width: 100%;
+        height: 100%;
+    }
+}
+
+@media (max-width: 768px) {
+    .container{
+        width: 60%;
+        height: 80%;
+    }
+
+    .menu{
+        width: 100%;
+        top: 3vh;
+    }
+    .menu-item {
+        font-size: clamp(0.6rem, 1.5vw, 0.8rem);
+    }
+
+
+    .timer{
+        margin-top: 5vh;
+        font-size: clamp(3.5rem, 15vw, 7.5rem);
+    }
+
+    .time-labels{
+        gap: 15vw;
+        font-size: clamp(0.7rem,20vw,0.9rem);
+        margin-top: -4vh;
+        margin-bottom: 1vh;
+    }
+
+}
+
+@media (max-width: 480px) {
+    /* For mobile screens */
+    * {
+        margin: 0;
+        padding: 0;
+    }
+
+    body {
+        width: 100%;
+        height: 100%;
+        overflow-y: hidden;
+        overflow-x: hidden;
+    }
+
+    .moodoro {
+        position: fixed;
+        top: 2.7%;
+        left: 6%;
+        font-size: 1.5rem;
+    }
+
+    nav{
+        position: fixed;
+        top: 3%;
+        right: 10%;
+    }
+
+    .main-container{
+        align-items: center;
+        justify-content: center;
+    }
+
+    .container{
+        margin-top: 3vh;
+        flex-direction: column;
+        width: 90%;
+        align-items: center;
+        justify-content: center;
+        height: 70%;
+        gap: 1vh;
+    }
+
+    .left-column{
+        padding: 1vh;
+        width: 95%;
+        height: 100%;
+    }
+
+    .menu{
+        top: 4vh;
+        width: 100%;
+    }
+
+    .menu-item{
+        font-size: 0.7rem;
+    }
+
+    .timer{
+        margin-top: 5vh;
+        font-size: clamp(5.5rem, 25vw, 6.5rem);
+    }
+
+    .time-labels{
+        gap: 15vw;
+        font-size: 0.8rem;
+        margin-top: -4vh;
+        margin-bottom: 1.5vh;
+    }
+
+    .left-column .button-container{
+        position: relative;
+    }
+
+    .left-column .start-button{
+        width: 40%;
+        font-size: 1rem;
+    }
+    .left-column .cancel-button{
+        left:10vw;
+        font-size: 0.8rem;
+    }
+
+    .right-column{
+        padding: 1vh 4vw;
+        width: 95%;
+        height: 100%;
+    }
+
+}

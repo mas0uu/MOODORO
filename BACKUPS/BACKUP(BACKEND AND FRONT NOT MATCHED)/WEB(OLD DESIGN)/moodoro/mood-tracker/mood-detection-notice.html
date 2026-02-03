@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Moodoro: A platform to manage your moods and tasks!">
+    <meta name="keywords" content="mood, settings, report, user">
+    <title>Moodoro</title>
+    <link rel="stylesheet" href="mood-detection-notice-styles.css">
+</head>
+
+<body>
+
+    <div id="moodDNWindow" class="moodDN-window">
+        <div class="moodDN-window-content">
+            <h2>Mood Detection Notice</h2>
+            <h3>We'll use the camera for a few seconds to check your mood, but don’t worry—we won’t save any images unless you want us to. You can turn this off anytime in settings!</h3>
+
+            <!-- Container for both options and buttons -->
+            <div class="moodDN-options-container">
+                <div class="moodDN-options">
+                    <div class="checkbox-option">
+                        <label>
+                            <input type="checkbox" class="styled-checkbox"> 
+                            <span class="styled-checkbox"></span> 
+                            <p>Don’t show this again</p>   
+                        </label>
+                    </div>
+
+                    <div class="button-group">  
+                        <button id="continueButton" onclick="confirmDeletion()">CONTINUE</button>
+                        <button id="cancelButton" onclick="cancelMood()">CANCEL</button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+    
+</body>
+</html>

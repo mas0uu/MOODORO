@@ -1,0 +1,302 @@
+@font-face {
+    font-family: bubblebody;
+    src: url(../fonts/font.ttf);
+}
+
+@font-face {
+    font-family: poppins-light;
+    src: url(../fonts/Poppins-Light.ttf);
+}
+
+@font-face {
+    font-family: poppins-regular;
+    src: url(../fonts/Poppins-Regular.ttf);
+}
+
+@font-face {
+    font-family: poppins-thin;
+    src: url(../fonts/Poppins-Thin.ttf);
+}
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: bubblebody, poppins-light, poppins-regular, poppins-thin;
+}
+
+body {
+    background: linear-gradient(to bottom, #b7e0ff, #fff5cd);
+    background-attachment: fixed;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+
+.header {
+    position: fixed;
+    top: 5.5%;
+    left: 4.9%;
+}
+
+.moodoro {
+    font-size: clamp(1.8rem, 3vw, 2.5rem);  
+    color: white;
+    font-family: bubblebody;
+}
+
+.registration-container{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+h2 {
+    margin-bottom: 1vh;
+    color: white;
+    text-align: center;
+    font-family: poppins-light;
+}
+
+.registration-form {
+    background-color: rgba(231, 143, 129, 0.8);
+    box-shadow: 0 0.4vh 0.8vh rgba(0, 0, 0, 0.3);
+    padding: 2vh 1.5vw;
+    border-radius: 20px;
+    width: 40vw;
+    text-align: left;
+}
+
+/* ------------------------------------------------- */
+
+hr {
+    border: none;
+    height: 0.1vh;  
+    background-color: white;
+    border-radius: 0.5vh; 
+    margin: 1vh 0;
+}
+
+.person {
+    display: flex;
+    text-align: left; 
+    color: white; 
+    margin: 10px 0; 
+    font-family: poppins-regular;
+
+}
+
+.user-icon {
+    width: clamp(2rem,4vw,2rem);
+    height: auto; 
+    border-radius: 50%; 
+    margin-right: 8px; 
+    object-fit: cover;
+}
+/* ------------------------------------------------- */
+
+.forms {
+    margin-bottom: 2vh;
+    position: relative;
+    
+}
+
+.forms input, .forms select {
+    width: 100%;
+    padding: 0.8vw;
+    border-radius: 5px;
+    border: none;
+    
+}
+
+.personal-info {
+    display: flex;
+    justify-content: space-between;
+}
+
+.forms label {
+    font-size: clamp(0.9rem, 2vw, 1rem);  
+    color: white;
+    font-family: poppins-light; 
+    margin-bottom: 0.5vh;
+    display: block; 
+}
+
+.registration-form input,
+.registration-form select {
+    width: 100%;
+    border-radius: 10px;
+    background: transparent; 
+    border: 1.5px solid white; 
+    color: white; 
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.1);
+    font-family: poppins-light;
+}
+
+.registration-form input:focus,
+.registration-form select:focus {
+    outline: none;
+    box-shadow: 0 0 5px rgba(0, 150, 255, 0.5);
+}
+
+/* ------------------------------------------------- */
+
+button {
+    width: 30%;
+    padding: 0.8vw;
+    background-color: white;
+    border-radius: 10px;
+    border: none;
+    color: rgb(231, 143, 129);
+    font-size: clamp(0.9rem, 2vw, 1.1rem);
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    font-family: poppins-regular;
+}
+
+.switch {
+    margin-top: 2vh;
+    font-size: clamp(0.9rem, 2vw, 1.1rem);
+    color: #737373;
+    font-family: poppins-light;
+}
+
+.switch a {
+    color: white;
+    text-decoration: none;
+    font-family: poppins-light;
+}
+
+.switch a:hover {
+    text-decoration: underline;
+}
+
+/* Wrapper for input and icon */
+.input-icon-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+/* Icon styling */
+.input-icon-wrapper .eye-icon {
+    position: absolute;
+    right: 10px; /* Position the icon inside the input field */
+    width: clamp(1.3rem, 2.2vw, 1.5rem);
+    height: auto;
+    cursor: pointer;
+}
+
+/* Media Queries for responsiveness */
+@media (max-width: 1200px) {
+    /* For tablet devices and smaller screens */
+    .registration-container{
+        width: 100%;
+    }
+
+    .registration-form {
+        width: 45%;
+    }
+}
+
+@media (max-width: 768px) {
+    .header {
+        position: fixed;
+        top: 5.5%;
+        left: 7%;
+    }
+
+     .registration-container{
+        margin-top: 3vh;
+        width: 100%;
+        height: 100%;
+    }
+
+    h2 {
+        font-size: 1.4rem;
+        margin: 0vh auto;
+    }
+
+    .registration-form {
+        width: 65%;
+        padding: 2vh 3vw;
+        justify-content: center;
+        align-items: center;
+        text-align: left;
+    }
+}
+
+@media (max-width: 480px) {
+    
+    .header {
+        position: fixed;
+        top: 5.5%;
+        left: 7%;
+    }
+
+     .registration-container{
+        height: 85vh;
+        margin-top: 3vh;
+        width: 100%;
+    }
+
+    h2 {
+        font-size: 1.2rem;
+        margin: 0vh auto;
+    }
+
+    .registration-form {
+        width: 90%;
+        padding: 2vh 3vw;
+        justify-content: center;
+        align-items: center;
+        text-align: left;
+    }
+
+    hr{
+        height: 0.15vh;  
+    }
+
+    .user-icon{
+        justify-content: center;
+    }
+
+    h3{
+        font-size: 1rem;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .forms {
+        margin-bottom: 0.5vh;
+        margin-left: 2vw;
+    }
+    .forms input, .forms select {
+        justify-content: center;
+    }   
+    .personal-info {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .forms input {
+        padding: 1vw;
+        font-size: 0.9rem;
+    }
+
+    button {
+        width: 70%;
+        font-size: 1rem;
+        padding: 0.5vh;
+        margin: 2vh 13vw;
+    }
+
+    .switch {
+        font-size: 0.8rem;
+        margin: 0.5vh 22vw;
+    }
+
+}

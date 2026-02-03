@@ -1,0 +1,310 @@
+@font-face {
+    font-family: bubblebody;
+    src: url(fonts/font.ttf);
+}
+
+@font-face {
+    font-family: poppins-light;
+    src: url(fonts/Poppins-Light.ttf);
+}
+
+@font-face {
+    font-family: poppins-regular;
+    src: url(fonts/Poppins-Regular.ttf);
+}
+
+@font-face {
+    font-family: poppins-thin;
+    src: url(fonts/Poppins-Thin.ttf);
+}
+
+@font-face {
+    font-family: poppins-semibold;
+    src: url(fonts/Poppins-SemiBold.ttf);
+}
+
+body {
+    background: linear-gradient(to bottom, #b7e0ff, #fff5cd);
+    background-attachment: fixed;
+    margin-left: 3%;
+    margin-right: 3%;
+    line-height: 1.6;
+    font-size: 1.4rem;  
+    overflow: hidden;
+}
+body.theme-1 {
+    background: linear-gradient(to bottom, #ffcfb3, #b7e0ff);
+    background-attachment: fixed;
+}
+
+body.theme-2 {
+    background: linear-gradient(to left, #ffcfb3, #fff5cd); 
+    background-attachment: fixed;
+}
+
+body.theme-3 {
+    background: linear-gradient(to bottom, #b7e0ff, #fff5cd);
+    background-attachment: fixed;
+}
+
+body.theme-4 {
+    background: linear-gradient(to bottom, #e78f81, #b7e0ff); 
+    background-attachment: fixed;
+}
+
+body.theme-5 {
+    background-color: #DC3545; /* pending */
+    background-attachment: fixed;
+}
+
+/** NAVIGATION BAR **/
+
+nav{
+    margin-right: 5%; 
+    margin-top: 1%;
+}
+nav ul {
+    list-style: none;
+    padding: 0;
+    align-items: center;  
+    display: inline-flex;
+
+}
+nav ul li {
+    margin: 1% 10%;
+     
+}     
+
+nav ul li img {
+    width: clamp(1rem, 2.5vw, 3rem);  
+    vertical-align: middle;
+    height: auto; 
+    cursor: pointer; 
+    transition: transform 0.3s;
+}
+
+nav ul li img:hover {
+    transform: scale(1.5); 
+}
+
+* {
+    box-sizing: border-box;
+}
+
+
+.header {
+    display: flex;
+    align-items: center; 
+    justify-content: space-between; 
+    padding: 0vh; 
+}
+
+.moodoro{
+    font-size: clamp(1rem, 3vw, 2.5rem);  
+    color: white;
+    margin: 1%;
+    font-family: bubblebody;
+}
+
+.main-container{
+    display: flex; 
+    justify-content: center;
+    overflow-y: hidden;
+    height: 100%;
+    width: 100%;
+    margin: 0 auto;
+}
+
+.container {
+    margin-top: 2%; 
+    margin-bottom: 0vh;
+    display: flex; 
+    justify-content: center;
+    width: 85vw; 
+    height: 78vh;
+    padding: 0vh; 
+    box-sizing: border-box; 
+}
+
+.rounded-box {
+    background-color: rgba(231, 143, 129, 0.5);
+    padding: 2vh; 
+    margin: 0;
+    border-radius: 20px; 
+    flex-grow: 1;}
+
+/** TIMER BOX **/
+.left-column {
+    flex: 5;
+    padding: 1vh; 
+    max-height: 100%;
+    width: 67vw;
+    position: relative;
+    transition: width 0.3s; 
+}
+/**short break, long break, pomodoro**/
+.menu {
+    display: flex;
+    justify-content: center; 
+    margin-top: 3vh; 
+}
+
+.menu-item {
+    font-family: poppins-regular;
+    color: white;
+    background-color: transparent;
+    border: none;
+    padding: 1vh 2vw;  
+    margin: 0 1%; 
+    cursor: pointer;
+    transition: background-color 0.3s, color 0.3s;
+    font-size: clamp(0.5rem, 3vw, 1.5rem);
+    border-radius: 0.5vh; 
+}
+
+.menu-item:hover {
+    background-color: rgba(231, 143, 129, 0.5);
+    color: white;
+    border-radius: 1.5vh;
+}
+
+.active {
+    color: white; 
+    background-color: rgba(231, 143, 129, 0.7); 
+    border-radius: 1.5vh;
+}
+
+.timer {
+    font-family: poppins-semibold;
+    font-size: clamp(5rem, 10vw + 3rem, 25rem);  
+    text-align: center; 
+    color: white;
+    margin-top: -2vh; 
+}
+
+.time-labels {
+    display: flex;
+    justify-content: center; 
+    gap: 5vw;  
+    margin-top: -6vh; 
+    color: white; 
+    font-size: clamp(0.5rem, 3vw, 1.5rem);  
+    text-align: center;
+}
+
+.minutes, .seconds {
+    font-family: poppins-light; 
+}
+
+.button-container {
+    display: flex; 
+    justify-content: center;  
+    align-items: center; 
+    gap: 1vw; 
+    margin-top: 6vh; 
+    margin-bottom: 2vh; 
+    width: 100%; 
+}
+
+.start-button {
+    padding: 1vh 0vw;  
+    width: 15vw;
+    font-size: clamp(1rem, 3vw, 2rem);  
+    color: rgb(231, 143, 129);
+    background-color: white;
+    border: none;
+    border-radius: 10px; 
+    cursor: pointer;
+    transition: background-color 0.3s;
+    margin-top: 1vh; 
+    margin-bottom: 2vh; 
+    font-family: poppins-semibold;
+}
+
+.start-button:hover {
+    background-color: rgba(231, 143, 129, 0.9);
+}
+
+.cancel-button {
+    font-size: clamp(0.8rem, 3vw, 1.5rem);
+    color: white;
+    font-family: poppins-semibold;
+    display: none;  
+    position: absolute; 
+    left: 15vw;
+    padding: 0;
+    border: none;
+    background-color: transparent; 
+    cursor: pointer;    
+}
+
+.cancel-button:hover {
+    transform: scale(1.05);
+}
+
+
+.left-column, .right-column {
+    flex-basis: 50%; 
+    min-width: 30%;  
+}
+/**tasks,calendar**/
+.right-column {
+    flex: 1;
+    padding: 1vh; 
+    margin-left: 0vw; 
+    width: 25vw;
+    height: 100%;
+    position: relative;
+}
+
+
+@media (max-width: 768px) {
+    body {
+        overflow: auto;   
+    }
+
+    .moodoro{
+        margin-left: 7%;
+        margin-bottom: 0; 
+    }
+
+    nav{
+        margin-right: 11%; 
+        margin-bottom: 0;
+    }
+
+
+    .container{
+        margin:0;
+        flex-direction: column;
+        height: 100%;
+    }
+
+    .menu{
+        margin-top: 1vh; 
+    }
+    .timer{
+        margin-top: 0.5vh;
+    }
+
+    .time-labels{
+        margin-top: -2vh;
+    }
+
+    .button-container{
+        margin-top: 1vh;
+        margin-bottom: 0vh;
+    }
+
+    .start-button{
+        width: 30%;
+    }
+    .left-column, .right-column {
+        flex-basis: 100%;
+        width: 100%;
+    }
+
+    .right-column{
+        margin-top: 0.5vh;
+    }
+}

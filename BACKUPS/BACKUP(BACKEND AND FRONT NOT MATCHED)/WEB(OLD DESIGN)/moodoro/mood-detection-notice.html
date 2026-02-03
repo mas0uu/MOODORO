@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Moodoro: A platform to manage your moods and tasks!">
+    <meta name="keywords" content="mood, settings, report, user">
+    <title>Moodoro</title>
+    <link rel="stylesheet" href="assets/styles/mood-detection-notice-styles.css">
+</head>
+
+<body>
+
+    <div id="moodDNContainer" class="window">
+        <div class="moodDN-window-content">
+            <h2>Mood Detection Notice</h2>
+            <h3>We’ll use the camera for a few seconds to check your mood, and these will be saved to help us personalize your experience. Don’t worry—this feature is enabled to ensure the best experience for you!</h3>
+
+            <!-- Container for both options and buttons -->
+            <div class="moodDN-options-container">
+                    <div class="checkbox-option">
+                        <label>
+                            <input type="checkbox" class="styled-checkbox"> 
+                            <span class="styled-checkbox"></span> 
+                            <p>Don’t show this again</p>   
+                        </label>
+                    </div>
+
+                    <div class="mdn-button-group">  
+                        <button id="mdn-continueButton" onclick="continueToMoodCapture()">CONTINUE</button>
+                        <button id="mdn-cancelButton" onclick="cancelMood()">CANCEL</button>
+                    </div>
+            </div>
+
+        </div>
+    </div>
+    
+</body>
+
+<script>
+        function continueToMoodCapture() {
+            // Hide Mood Detection Notice
+            document.getElementById('moodDNContainer').style.display = 'none';
+
+            // Show Mood Capture window
+            document.getElementById('moodCaptureWindow').style.display = 'block';
+        }
+
+        function cancelMood() {
+            // Close the Mood Detection Notice (return to the main page)
+            window.location.href = "main.php";
+        }
+</script>
+
+</html>

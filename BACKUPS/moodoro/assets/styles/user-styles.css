@@ -1,0 +1,1137 @@
+/**user**/
+
+.user-window-content {
+    position: absolute;  
+    top: 13vh;  
+    right: 5vw;  
+    max-width: 17vw;  
+    max-height: 44vh; 
+    overflow: hidden; 
+    background-color: #fefefe;  
+    border: 1px solid #888;
+    border-radius: 20px; 
+    padding: 2vh;  
+    display: flex;  
+    flex-direction: column;  
+    align-items: center;  
+}
+
+.user-window-content h4 {
+    text-align: center;
+    font-family: poppins-semibold;
+    color: #737373;
+    margin: 0.5vh 0; 
+}
+
+.user-window-header{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.user-img {
+    border-radius: 50%;  
+    width: 8vw;  
+    height: auto;  
+    margin: 0vh 0;  
+}
+
+.account-icon, .history-icon, .logout-icon {
+    margin-right: 1vw;
+    width: 1.5vw;  
+    height: auto; 
+    cursor: pointer; 
+    transition: transform 0.1s;
+    vertical-align: middle;
+}
+
+.user-button-container {
+    display: flex;  
+    flex-direction: column;  
+    align-items: center;  
+    gap: 0.5vh;
+    margin-top: 1vh;
+}
+.user-button-container button {
+    display: flex;
+    align-items: center;  
+    justify-content: center;
+    border: none;
+    cursor: pointer;
+    font-size: 0.9 rem;
+    color: white;
+    font-family: poppins-semibold;
+    border-radius: 5px; 
+    width: 15vw; 
+    padding: 1vh 1vw;
+    background-color: rgb(231, 143, 129);
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: transform 0.3s ease; 
+}
+
+.button-group {
+    margin: 1vh 0;
+    display: flex;
+    justify-content: center;
+    gap: 0.5vw;
+}
+
+button:active{
+    transform: scale(0.90);  
+}
+
+/**end of user window**/
+
+.history-window, 
+.password-window, 
+.delete-window, 
+.logout-window, 
+.account-window {
+    display: none; 
+    position: fixed;
+    z-index: 1; 
+    left: 0;
+    top: 0;
+    width: 100%; 
+    height: 100%; 
+    background-color: rgba(0, 0, 0, 0.4); 
+}
+
+.delete-window-content h4, 
+.delete-window-content h5, 
+.logout-window-content h4, 
+.account-window-content h4{
+    text-align: center;
+    font-family: bubblebody;    
+    color: #737373;
+    margin:0.5vh 0;
+    width: 100%;
+}
+
+.account-window-content {
+    background-color: #fefefe;
+    border: 1px solid #888;
+    max-width: 19vw; 
+    max-height: 41vh;  
+    overflow-y: hidden;  
+    border-radius: 20px; 
+    position: absolute; 
+    left: 50%; 
+    top: 50%;
+    padding: 2vh 1vw;
+    transform: translate(-50%, -50%); 
+    margin: 0;
+}
+
+.account-container {
+    display: flex;
+    flex-direction: column;  
+    align-items: center;  
+    text-align: center; 
+    margin: 0;
+}
+
+.account-window-content p{
+    text-align: center;
+    font-family: poppins-light;   
+    color: skyblue;
+    margin: 0vh 0;  
+    font-size: 1rem;
+}
+
+#passwordButton, 
+#delAccButton{
+    padding: 1vh 2vw;
+    width: 17vw;
+    font-size: 0.9rem;
+    color: white;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+    display: flex;
+    justify-content: center;
+    font-family: poppins-semibold;
+}
+
+.acc-button-container{
+    min-height: 5vh;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: 1vh;
+    margin-top: 1vh;
+    margin-bottom: 1vh;
+}
+
+#passwordButton{ 
+    background-color: rgb(231, 143, 129);
+    margin-top: 1vh;
+}
+
+#delAccButton{
+    background-color: #737373;
+}
+
+.user-name, .edit-acc p{
+    margin: 0;
+    font-family: bubblebody;
+    color: #737373;
+    text-align: center;
+}
+
+.close-icon-2 { 
+    position: absolute;
+    top: 1.3vh;  
+    right: 1.3vh;  
+    width: 1vw;
+    height: auto;
+    cursor: pointer;
+    margin: 0;
+}
+
+#saveButton, 
+#deletionButton, 
+#userLogoutButton {
+    padding: 1vh 1vw;
+    font-family: poppins-semibold;
+    font-size: 0.9rem;
+    color: white;
+    background-color: rgb(231, 143, 129);
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+}
+
+#cancelButton, 
+#userCancelButton {
+    padding: 1vh 1vw;
+    font-family: poppins-semibold;
+    font-size: 0.9rem;
+    background: none;  
+    color: #7e7e7e;
+    border: none;
+    cursor: pointer;
+    transition: color 0.3s ease;
+}
+
+/*change password**/
+.password-window-content, 
+.delete-window-content, 
+.logout-window-content {
+    background-color: #fefefe;
+    border: 1px solid #888;
+    overflow-y: hidden;
+    border-radius: 20px;
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.password-window-content{
+    max-width: 19vw;
+    max-height: 43vh;
+    width: 100%;
+    height: 100%;
+    padding: 2vh 2vw;
+} 
+
+.delete-window-content {
+    max-width: 40vw;
+    max-height: 29vh;
+    padding: 2vh 2vw;
+}
+
+.logout-window-content {
+    max-width: 30vw;
+    max-height: 15vh;
+    padding: 1vh 2vw;
+}
+
+.password-window-content .button-group,
+.delete-window-content .button-group,
+.logout-window-content .button-group{
+    margin-bottom: 0;
+}
+
+.password-form {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.password-form .input-group {
+    position: relative;
+    margin-bottom: 2vh;
+    width: 15vw;
+    text-align: center; 
+}
+
+.password-form label {
+    font-size: 1rem;
+    color: #737373;
+    font-family: poppins-regular;
+    margin-bottom: 0.5vh; 
+    display: block; 
+}
+
+.password-form input {
+    padding: 0.8vw;
+    border-radius: 25px;
+    background: transparent; 
+    border: 1.5px solid #cccccc; 
+    color: #737373; 
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.1);
+    font-family: poppins-light;
+}
+
+.password-form input:focus,
+.password-form select:focus {
+    outline: none;
+    box-shadow: 0 0 5px rgba(0, 150, 255, 0.5);
+}
+
+.input-icon-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.input-icon-wrapper input {
+    width: 100%;
+    padding: 0.8vw 1vw 0.8vw 1vw;  
+    border-radius: 25px;
+    border: 1.5px solid #cccccc;
+    color: #737373;
+    font-family: poppins-light;
+    background: transparent;
+}
+
+.input-icon-wrapper .eye-icon {
+    position: absolute;
+    right: 1vw;  
+    width: 1.5vw;  
+    height: auto;
+    cursor: pointer;
+}
+/**end of change pass**/
+
+/**history window**/
+
+.history-window-content {
+    background-color: rgba(231, 143, 129, 0.9);
+    border: none;
+    max-width: 70vw;
+    max-height: 80vh;
+    overflow-y: auto;  
+    border-radius: 20px;
+    position: relative;
+    left: 50%;
+    top: 50%;
+    padding: 0vh 2vw;
+    transform: translate(-50%, -50%);
+    display: flex; 
+    flex-direction: column;
+    overflow-y: auto;
+     -webkit-overflow-scrolling: touch;
+}
+
+.history-window-content::-webkit-scrollbar,
+.history-window-content::-webkit-scrollbar {
+    width: 1vw;  
+}
+
+.history-window-content::-webkit-scrollbar-track,
+.history-window-content::-webkit-scrollbar-track {
+    background: #f2f2f2;  
+    border-radius: 10px; 
+}
+
+.history-window-content::-webkit-scrollbar-thumb,
+.history-window-content::-webkit-scrollbar-thumb {
+    background-color: #e78f81;  
+    border-radius: 10px;  
+    border: 1px solid #f2f2f2;  
+}
+
+.history-table {
+    width: 100%;
+    margin-bottom: 2vh;
+    margin-top: 3vh;
+    table-layout: fixed;  
+    border-collapse: collapse; 
+    flex: 1 1 auto;
+    overflow-y: auto; 
+    z-index: 1;
+}
+
+.history-table th, .history-table td {
+    text-align: center;
+    padding: 0.5vh 4vw;
+    overflow: hidden;
+    word-break: normal;
+    white-space: nowrap; 
+    border: 1px solid white;
+}
+
+.history-table th {
+    background-color: #e78f81;
+    font-family: bubblebody;
+    font-size: 1.3rem;
+    color: white;
+    width: calc(100% / 3);  
+    position: sticky;  
+    top: 0;  
+    z-index: 2;  
+    text-overflow: ellipsis;
+    overflow: hidden;
+}
+
+.history-actions {
+    display: flex;
+    justify-content: center;  
+    align-items: center;  
+    flex-shrink: 0;  
+    position: sticky;  
+    bottom: 0vh;      
+    padding: 3vh 1vw;  
+    z-index: 1;
+    width: 100%;
+    backdrop-filter: blur(2px); /* Apply blur effect */
+}
+
+#goBackButton {
+    padding: 1vh 2vw; 
+    margin-bottom:0vh;
+    font-size: 0.9rem;
+    color: #e78f81;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+    display: flex;
+    justify-content: center;
+    font-family: poppins-semibold;
+    background-color: #fff5cd;
+    position: absolute;
+    z-index: 3;
+}
+
+#addTestActivity{
+    margin-left: 30%;
+    font-size: 0.9rem;
+}
+
+/* Style for the table body */
+#historyTableBody {
+    background-color: transparent;  
+}
+
+/* Style table cells within the body */
+#historyTableBody td {
+    font-size: 0.9rem; 
+    padding: 1vh 3vw; 
+    text-align: center;  
+    color: white;  
+    font-family: poppins-regular;
+    white-space: normal;  
+    word-wrap: break-word;  
+    word-break: break-word; 
+    overflow: visible; 
+}
+
+/**end of history**/
+
+@media (max-width: 1024px) and (orientation:landscape) {
+    .user-window-content {
+        top: 14vh;  
+        right: 4vw;  
+        max-width: 23vw;  
+        max-height: 43vh; 
+    }
+
+    .user-window-content h4 {
+        font-size: 1.2rem;
+    }
+
+    .user-img {
+        width: 8vw;  
+    }
+
+    .account-icon, .history-icon, .logout-icon {
+        width: 2.5vw;  
+        margin-right: 2vw;
+    }
+    .user-button-container button {
+        font-size: 0.8rem;
+        width: 20vw;  
+        padding: 0.6vh 2.1vw; 
+    }
+ 
+    .button-group {
+        margin-top: 0.6vh;
+    }
+    /**end of user window**/
+    .delete-window-content h5{
+        font-size: 1rem;
+        width: 100%;
+    }
+    .logout-window-content h4,
+    .delete-window-content h4, 
+    .account-window-content h4{
+        font-size: 1.2rem;
+        width: 100%;
+    }
+
+    .account-window-content {
+        max-width: 23vw;
+        max-height: 38vh;  
+        padding: 2vh 1vw;
+    }
+
+    .account-window-content p{
+        font-size: 0.8rem;
+    }
+
+    #passwordButton, #delAccButton{
+        width: 18vw;
+        font-size: 0.8rem;
+        padding: 0.6vh 1.1vw; 
+    }
+
+    .acc-button-container{
+        gap: 0.7vh;
+    }
+    .close-icon-2 {
+        width: 1.2vw;
+        top: 1.2vh;
+    }
+
+    #deletionButton, #userLogoutButton {
+        font-size: 0.8rem;
+        width: 11vw;
+        padding: 0.5vh 1vw; 
+    }
+
+    #saveButton {
+        font-size: 0.8rem;
+        width: 8vw;
+        padding: 0.5vh 1vw; 
+    }
+
+    #cancelButton, #userCancelButton {
+        font-size: 0.8rem;
+        padding: 0.6vh 0.6vw; 
+    }
+
+    /*change password**/
+    .password-window-content{
+        max-width: 20vw;
+        max-height: 44vh;
+        padding: 1vh 2vw;
+    } 
+    .delete-window-content {
+        max-width: 60vw;
+        max-height: 27vh;
+        padding: 1vh 2vw;
+    }
+
+    .logout-window-content{
+        max-width: 40vw;
+        max-height: 14vh;
+        padding: 1vh 2vw;
+    }
+
+    .password-form .input-group {
+        margin-bottom: 1vh;
+        width: 17vw;
+    }
+
+    .password-form label {
+        font-size: 0.9rem;
+    }
+
+    .input-icon-wrapper .eye-icon {
+        width: 1.5vw;  
+    }
+    /**end of change pass**/
+
+    /**history window**/
+
+    .history-window-content {
+        max-width: 85vw;
+        max-height: 80vh;
+    }
+
+    .history-table {
+        margin-top: 2vh;
+        margin-bottom: 2vh;
+    }
+
+    .history-table th {
+        font-size: 1.1rem;
+        overflow-wrap: break-word;  
+        word-break: break-word;  
+        white-space: normal;
+    }
+
+    .history-actions {
+        padding: 1.5vh 0.6vw;  
+    }
+
+    #goBackButton {
+        padding: 0.6vh 11vw; 
+        margin-bottom: 2vh;
+        font-size: 0.8rem;
+    }
+
+    #addTestActivity{
+        margin-left: 80%;
+        font-size: 0.6rem;
+    }
+
+    /* Style table cells within the body */
+    #historyTableBody td {
+        padding: 0.6vh 1.6vw; 
+        font-size: 1rem;
+    }
+
+    .history-window-content::-webkit-scrollbar,
+    .history-window-content::-webkit-scrollbar {
+        width: 1vw;  
+
+    }
+
+}
+@media (max-width: 1024px) and (orientation:portrait) {
+
+    .user-window-content {
+        top: 8vh;  
+        right: 8vw;  
+        max-width: 25vw;  
+        max-height: 29vh; 
+    }
+
+    .user-window-content h4 {
+        font-size: 1.4rem;
+    }
+
+    .user-img {
+        width: 13vw;  
+    }
+
+    .account-icon, .history-icon, .logout-icon {
+        width: 2.5vw;  
+        margin-right: 2vw;
+    }
+    .user-button-container button {
+        font-size: 1rem;
+        width: 20vw;  
+        padding: 0.7vh 2.2vw; 
+    }
+ 
+    .button-group {
+        margin-top: 0.7vh;
+    }
+    /**end of user window**/
+    .delete-window-content h5{
+        font-size: 1.2rem;
+        width: 100%;
+    }
+    .logout-window-content h4,
+    .delete-window-content h4, 
+    .account-window-content h4{
+        font-size: 1.4rem;
+        width: 100%;
+    }
+
+    .account-window-content {
+        max-width: 35vw;
+        max-height: 19vh;  
+        padding: 2vh 2vw;
+    }
+
+    .account-window-content p{
+        font-size: 1rem;
+    }
+
+    #passwordButton, #delAccButton{
+        width: 27vw;
+        font-size: 1rem;
+        padding: 0.7vh 1.2vw; 
+    }
+
+    .acc-button-container{
+        gap: 0.8vh;
+    }
+    .close-icon-2 {
+        width: 1.6vw;
+        top: 1vh;
+    }
+
+    #saveButton, #deletionButton, #userLogoutButton {
+        font-size: 1rem;
+        width: 9vw;
+        padding: 0.5vh 1vw; 
+    }
+
+    #cancelButton, #userCancelButton {
+        font-size: 1rem;
+        padding: 0.7vh 0.7vw; 
+    }
+
+    /*change password**/
+    .password-window-content{
+        max-width: 35vw;
+        max-height: 26vh;
+        padding: 1vh 2vw;
+    } 
+    
+    .delete-window-content, 
+    .logout-window-content {
+        max-width: 70vw;
+        max-height: 32vh;
+        padding: 1vh 4vw;
+    }
+
+    .password-form .input-group {
+        margin-bottom: 0.5vh;
+        width: 28vw;
+    }
+
+    .password-form label {
+        font-size: 1.2rem;
+    }
+
+    .input-icon-wrapper .eye-icon {
+        width: 2vw;  
+    }
+    /**end of change pass**/
+
+    /**history window**/
+
+    .history-window-content {
+        max-width: 85vw;
+        max-height: 80vh;
+        overflow-y: auto;
+    }
+
+    .history-table {
+        margin-top: 2vh;
+        margin-bottom: 2vh;
+    }
+
+    .history-table th {
+        font-size: 1.3rem;
+        overflow-wrap: break-word;  
+        word-break: break-word;  
+        white-space: normal;
+    }
+
+    .history-actions {
+        padding: 1.5vh 0.6vw;  
+    }
+
+    #goBackButton {
+        padding: 0.7vh 12vw; 
+        margin-bottom: 2vh;
+        font-size: 1rem;
+    }
+
+    #addTestActivity{
+        margin-left: 80%;
+        font-size: 0.8rem;
+    }
+
+    /* Style table cells within the body */
+    #historyTableBody td {
+        padding: 0.6vh 1.6vw; 
+        font-size: 1.2rem;
+    }
+
+    .history-window-content::-webkit-scrollbar,
+    .history-window-content::-webkit-scrollbar {
+        width: 1vw;  
+
+    }
+}
+@media (max-width: 768px) {
+    /**user**/
+
+    .user-window-content {
+        top: 9vh;  
+        right: 8vw;  
+        max-width: 25vw;  
+        max-height: 29vh; 
+    }
+
+    .user-window-content h4 {
+        font-size: 1.2rem;
+    }
+
+    .user-img {
+        width: 13vw;  
+    }
+
+    .account-icon, .history-icon, .logout-icon {
+        width: 2.5vw;  
+        margin-right: 2vw;
+    }
+    .user-button-container button {
+        font-size: 0.8rem;
+        width: 20vw;  
+        padding: 0.6vh 2.1vw; 
+    }
+ 
+    .button-group {
+        margin-top: 0.6vh;
+    }
+    /**end of user window**/
+    .delete-window-content h5{
+        font-size: 1rem;
+        width: 100%;
+    }
+    .logout-window-content h4,
+    .delete-window-content h4, 
+    .account-window-content h4{
+        font-size: 1.2rem;
+        width: 100%;
+    }
+
+    .account-window-content {
+        max-width: 37vw;
+        max-height: 19vh;  
+        padding: 2vh 2vw;
+    }
+
+    .account-window-content p{
+        font-size: 0.8rem;
+    }
+
+    #passwordButton, #delAccButton{
+        width: 26vw;
+        font-size: 0.8rem;
+        padding: 0.6vh 1.1vw; 
+    }
+
+    .acc-button-container{
+        gap: 0.7vh;
+    }
+    .close-icon-2 {
+        width: 1.8vw;
+        top: 1vh;
+    }
+
+    #saveButton, #deletionButton, #userLogoutButton {
+        font-size: 0.8rem;
+        width: 11vw;
+        padding: 0.5vh 1vw; 
+    }
+
+    #cancelButton, #userCancelButton {
+        font-size: 0.8rem;
+        padding: 0.6vh 0.6vw; 
+    }
+
+    /*change password**/
+    .password-window-content{
+        max-width: 30vw;
+        max-height: 27vh;
+        padding: 1vh 2vw;
+    } 
+    .delete-window-content, 
+    .logout-window-content {
+        max-width: 70vw;
+        max-height: 32vh;
+        padding: 1vh 4vw;
+    }
+
+    .password-form .input-group {
+        margin-bottom: 0.5vh;
+        width: 26vw;
+    }
+
+    .password-form label {
+        font-size: 1rem;
+    }
+
+    .input-icon-wrapper .eye-icon {
+        width: 2.5vw;  
+    }
+    /**end of change pass**/
+
+    /**history window**/
+
+    .history-window-content {
+        max-width: 85vw;
+        max-height: 80vh;
+    }
+
+    .history-table {
+        margin-top: 2vh;
+        margin-bottom: 2vh;
+    }
+
+    .history-table th {
+        font-size: 1.1rem;
+        overflow-wrap: break-word;  
+        word-break: break-word;  
+        white-space: normal;
+    }
+
+    .history-actions {
+        padding: 1.5vh 0.6vw;  
+    }
+
+    #goBackButton {
+        padding: 0.6vh 11vw; 
+        margin-bottom: 2vh;
+        font-size: 0.8rem;
+    }
+
+    #addTestActivity{
+        margin-left: 80%;
+        font-size: 0.6rem;
+    }
+
+    /* Style table cells within the body */
+    #historyTableBody td {
+        padding: 0.6vh 1.6vw; 
+        font-size: 1rem;
+    }
+
+    .history-window-content::-webkit-scrollbar,
+    .history-window-content::-webkit-scrollbar {
+        width: 1vw;  
+
+    }
+}
+
+@media (max-width: 480px) {
+    /**user**/
+
+    .user-window-content {
+        top: 9vh;  
+        right: 8vw;  
+        max-width: 32vw;  
+        max-height: 27vh; 
+    }
+
+    .user-window-content h4 {
+        font-size: 1rem;
+    }
+
+    .user-img {
+        width: 20vw;  
+    }
+
+    .account-icon, .history-icon, .logout-icon {
+        width: 3vw;  
+        margin-right: 2vw;
+    }
+    .user-button-container button {
+        font-size: 0.6rem;
+        width: 27vw;  
+        padding: 0.5vh 2vw; 
+    }
+ 
+    .button-group {
+        margin-top: 0.5vh;
+    }
+    /**end of user window**/
+    .delete-window-content h5{
+        font-size: 0.8rem;
+        width: 100%;
+    }
+    .logout-window-content h4,
+    .delete-window-content h4, 
+    .account-window-content h4{
+        font-size: 1rem;
+        width: 100%;
+    }
+
+    .account-window-content {
+        max-width: 40vw;
+        max-height: 17vh;  
+    }
+
+    .account-window-content p{
+        font-size: 0.7rem;
+    }
+
+    #passwordButton, #delAccButton{
+        width: 35vw;
+        font-size: 0.6rem;
+        padding: 0.5vh 1vw; 
+    }
+
+    .acc-button-container{
+        gap: 0.5vh;
+    }
+    .close-icon-2 {
+        width: 2vw;
+        top: 1.1vh;
+    }
+
+    #saveButton, #deletionButton, #userLogoutButton {
+        font-size: 0.6rem;
+        width: 16vw;
+        padding: 0.5vh 1vw; 
+    }
+
+    #cancelButton, #userCancelButton {
+        font-size: 0.6rem;
+        padding: 0.5vh 0.5vw; 
+    }
+
+    /*change password**/
+    .password-window-content{
+        max-width: 50vw;
+        max-height: 25vh;
+        padding: 1vh 2vw;
+    } 
+    .delete-window-content{
+        max-width: 90vw;
+        max-height: 26vh;
+    }
+
+    .delete-window-content .button-group {
+        margin-top: 1vh;
+    }
+
+    .logout-window-content {
+        max-width: 70vw;
+        max-height: 9vh;
+    }
+    .password-form .input-group {
+        margin-bottom: 0.5vh;
+        width: 40vw;
+    }
+
+    .password-form label {
+        font-size: 0.8rem;
+    }
+
+    .input-icon-wrapper .eye-icon {
+        width: 3vw;  
+    }
+    /**end of change pass**/
+
+    /**history window**/
+
+    .history-window-content {
+        max-width: 85vw;
+        max-height: 80vh;
+    }
+
+    .history-table {
+        margin-top: 2vh;
+        margin-bottom: 1vh;
+    }
+
+    .history-table th {
+        font-size: 0.9rem;
+        overflow-wrap: break-word;  
+        word-break: break-word;  
+        white-space: normal;
+    }
+
+    .history-actions {
+        padding: 0.7vh 0.5vw;  
+    }
+
+    #goBackButton {
+        padding: 0.5vh 10vw; 
+        margin-bottom:1vh;
+        font-size: 0.6rem;
+    }
+
+    #addTestActivity{
+        margin-left: 80%;
+        font-size: 0.6rem;
+    }
+
+    /* Style table cells within the body */
+    #historyTableBody td {
+        padding: 0.5vh 1.5vw; 
+        font-size: 0.8rem;
+    }
+
+    .history-window-content::-webkit-scrollbar,
+    .history-window-content::-webkit-scrollbar {
+        width: 1vw;  
+
+    }
+}
+
+@media (max-width:375px){
+    
+    .user-window-content {
+        max-width: 30vw;  
+        max-height: 30.5vh; 
+        padding: 1.5vh 1.5vw;
+    }
+
+    .user-window-content h4 {
+        font-size: 0.9rem;
+    }
+
+    .account-window-content {
+        max-width: 40vw;  
+        max-height: 20vh; 
+    }
+    .close-icon-2 {
+        width: 2.5vw;
+    }
+
+    .password-window-content{
+        max-height: 33vh;
+        max-width: 43vw;
+    }
+
+    .password-form .input-group {
+        width: 37vw;
+        margin-bottom: 1vh;
+    }
+
+    .delete-window-content {
+        max-height: 28vh;
+    }
+
+    .delete-window-content h5{
+        font-size: 0.7rem;
+    }
+
+    .logout-window-content {
+        max-width: 70vw;
+        max-height: 16vh;
+    }
+
+    .logout-window-content .button-group {
+        margin-top: 1vh;
+    }
+
+    .logout-window-content h4,
+    .delete-window-content h4, 
+    .account-window-content h4{
+        font-size: 0.9rem;
+    }
+    .history-table th {
+        font-size: 0.8rem;
+    }
+
+
+    #historyTableBody td {
+        font-size: 0.7rem;
+    }
+
+}

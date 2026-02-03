@@ -1,0 +1,137 @@
+<link rel="stylesheet" href="user-styles.css">
+
+<div id="userWindow" class="window">
+    <div class="user-window-content">
+        <div>
+            <img src="images/sample.png" alt="image" class="user-img">
+        </div>
+
+        <h3>Hello, (User)</h3>
+
+        <div class="user-button-container">
+            <button id="userAccountBtn" class="account-button">
+                <img src="images/account-icon.png" alt="account-icon" class="account-icon"> ACCOUNT
+            </button>
+        </div>
+
+        <div class="user-button-container">
+            <button id="historyBtn" class="history-button" onclick="showWindow('historyWindow')">
+                <img src="images/history-icon.png" alt="history-icon" class="history-icon"> HISTORY
+            </button>
+        </div>
+
+        <div class="user-button-container">
+            <button id="logoutBtn" class="logout-button" onclick="showLogoutWindow()">
+                <img src="images/logout-icon.png" alt="logout-icon" class="logout-icon"> LOG OUT
+            </button>
+        </div>
+    </div>
+</div>
+
+<div id="accountWindow" class="account-window">
+    <div class="account-window-content">
+        <span class="close" onclick="closeWindow('accountWindow')">
+            <img src="images/close.png" alt="Close" class="close-icon-2">
+        </span>
+
+        <div class="account-container">  
+            <img src="images/sample.png" alt="user-img" class="user-img">
+            <h3>Name Sample</h3>
+            <p>e-mailsample.com</p> 
+            
+            <div class="button-container">
+                <button id= "passwordButton" onclick="showPasswordWindow()">CHANGE PASSWORD</button>
+            </div>
+
+            <div class="button-container">
+                <button id= "delAccButton" onclick="showDeleteWindow()">DELETE ACCOUNT</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="passwordWindow" class="password-window">
+    <div class="password-window-content">
+        <form class="password-form">
+            <div class="input-group">
+                <label class="password">Old Password</label>
+                    <div class="input-icon-wrapper">
+                        <input type="password" id="oldPassword" required>
+                        <img src="images/eye-icon-hidden.png" class="eye-icon" onclick="togglePasswordVisibility('oldPassword', this)">
+                    </div>
+            </div>
+            
+            <div class="input-group">
+                <label class="password">New Password</label>
+                    <div class="input-icon-wrapper">
+                        <input type="password" id="newPassword" required>
+                        <img src="images/eye-icon-hidden.png" class="eye-icon" onclick="togglePasswordVisibility('newPassword', this)">
+                    </div>
+            </div>
+
+            <div class="input-group">
+                <label class="password">Confirm Password</label>
+                    <div class="input-icon-wrapper">
+                        <input type="password" id="confirmPassword" required>
+                        <img src="images/eye-icon-hidden.png" class="eye-icon" onclick="togglePasswordVisibility('confirmPassword', this)">
+                    </div>
+            </div>
+        </form>
+             
+        <div class="button-group">  
+            <button id="saveButton" onclick="savePassword()">SAVE</button>
+            <button id="cancelButton" onclick="cancelPassword()">CANCEL</button>
+        </div>
+    </div>
+</div>
+
+<div id="deleteWindow" class="delete-window">
+    <div class="delete-window-content">
+        <h3>Account Deletion Confirmation</h3>
+        <h5>We're sorry to see you go! <br> Are you sure you want to delete your account? This action is permanent and cannot be undone.</h5>
+         
+        <form id="deleteForm" action="logout_delete.php" method="POST" style="display: none;">
+            <input type="hidden" name="action" value="delete"> 
+        </form>    
+        <div class="button-group">  
+            <button id="deletionButton" onclick="confirmDeletion()">DELETE</button>
+            <button id="userCancelButton" onclick="cancelDeletion()">CANCEL</button>
+        </div>
+    </div>
+</div>
+
+<div id="historyWindow" class="history-window">
+    <div class="history-window-content">
+        <table class="history-table">
+            <thead>
+                <tr>
+                    <th>Activity Type</th>
+                    <th>Activity Details</th>
+                    <th>Timestamp</th>
+                </tr>
+            </thead>
+            <tbody id="historyTableBody">
+            </tbody>
+        </table>
+
+        <div class="history-actions">
+            <button id="goBackButton" onclick="goBack()">GO BACK</button>
+            <button id="addTestActivity"onclick="addTestActivity()">Add Test Activity</button>
+        </div>
+    </div>
+</div>
+
+<div id="logoutWindow" class="logout-window">
+    <div class="logout-window-content">
+        <h4>You are about to log out.  Continue?</h4>
+        <form id="logoutForm" action="logout_delete.php" method="POST" style="display: none;">
+            <input type="hidden" name="action" value="logout">
+        </form>    
+        <div class="button-group">  
+            <button id="userLogoutButton" onclick="confirmLogout()">LOG OUT</button>
+            <button id="userCancelButton" onclick="closeWindow('logoutWindow')">CANCEL</button>
+        </div>
+    </div>
+</div>
+
+<script src="user-script.js"></script>

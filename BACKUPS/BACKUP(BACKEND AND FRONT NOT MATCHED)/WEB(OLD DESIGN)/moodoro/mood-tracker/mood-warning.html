@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Moodoro: A platform to manage your moods and tasks!">
+    <meta name="keywords" content="mood, settings, report, user">
+    <title>Moodoro</title>
+    <link rel="stylesheet" href="mood-warning-styles.css">
+</head>
+
+<body>
+
+    <div id="moodWarningWindow" class="mood-warning-window">
+        <div class="mood-warning-window-content">
+            <h2>WARNING!</h2>
+            <h3>You are about to close without saving your mood. Do you want to save  your mood before closing?</h3>
+
+                <div class="button-group">  
+                    <button id="saveButton" onclick="confirmDeletion()">SAVE</button>
+                    <button id="dontsaveButton" onclick="cancelMood()">DON'T SAVE</button>
+                </div>
+        </div>
+    </div>
+    
+</body>
+</html>

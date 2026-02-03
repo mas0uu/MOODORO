@@ -1,0 +1,873 @@
+.tasks-label{
+    font-family: poppins-semibold;
+    margin: 0;
+    font-size: 1.3rem;
+    color: white;
+    text-shadow: 0 0.4vh 0.8vh rgba(0, 0, 0, 0.1);
+}
+
+.spacer {
+    height: 7vh;
+    background-color: white;
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    width: 100%;
+}
+
+#currentTasksList p, 
+#incomingTasksList p {
+    font-family: poppins-regular;
+    font-size: 0.9rem;
+    color: #737373;
+    margin-top: 0vh;
+    display: inline-block;
+    position: sticky;
+    top: 0;
+    background-color: white;
+    margin-bottom: 0vh;
+}
+
+.clear-button{
+    font-family: poppins-light;
+    font-size: 0.7rem;
+    color: rgb(231, 143, 129);
+    background-color: transparent;
+    border: none;
+    display: inline-block;
+    align-self: flex-end;
+    position: absolute;
+    margin-left: auto;
+    right: 0.5vw;
+    top: 1.5vh;
+    background-color: white;
+}
+
+#currentTasksList, 
+#incomingTasksList{
+    padding: 0vh 1vw;
+    width: 100%;
+    background-color: rgba(255, 255, 255, 1);
+    border: none;  
+    border-radius: 10px;
+    box-sizing: border-box;
+    box-shadow: 0 0.4vh 0.8vh rgba(0, 0, 0, 0.1);
+    overflow-y: auto;
+    position: relative;
+    align-items: flex-start;
+}
+
+.tasks {
+    height: 50vh;
+}
+
+#currentTasksList {
+    height: 27%;
+    overflow: hidden;
+}
+ 
+#incomingTasksList {
+    height: 72.5%;
+    margin-top: 0.5vh;
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+.no-tasks-message {
+    text-align: center;
+    font-size: 0.9rem;
+    color: #737373;
+    font-family: poppins-light;
+    margin-top: 3vh;
+}
+
+.tasks-list::-webkit-scrollbar {
+    width: 0.5vw;  
+    height: 1vh;
+}
+
+.tasks-list::-webkit-scrollbar-track {
+    background: #f2f2f2;  
+    border-radius: 10px; 
+}
+
+.tasks-list::-webkit-scrollbar-thumb {
+    background-color: #e78f81;  
+    border-radius: 10px;  
+    border: 1px solid #f2f2f2;  
+}
+
+.task-checkbox {
+    display: inline-block;
+    width: clamp(1rem,1vw,1vw);
+    height: clamp(1rem,1vh,1vh);
+    border: 0.5px solid #737373;
+    border-radius: 100%;
+    background-color: #f2f2f2;
+    transition: background-color 0.3s, box-shadow 0.3s;
+    margin-right: 0.5vw; 
+    appearance: none;
+}
+
+.task-checkbox:hover, .task-checkbox:checked {
+    background-color: rgba(231, 143, 129, 1);
+    border: none;
+}
+
+.task-header {
+    display: flex;  
+    text-align: left;
+    align-items: center; 
+    flex-wrap: wrap; 
+    justify-content: space-between;
+    padding: 0;
+    margin-top: 1vh;
+}
+
+.task-name {
+    flex: 1;  
+    word-wrap: break-word;  
+    overflow: hidden;  
+    margin: 0;  
+    line-height: 1.2;  
+    white-space: normal; 
+    font-family: poppins-regular;
+    font-size: 0.8rem;
+    color: #737373;
+}
+
+.task-edit-buttons, .task-buttons {
+    display: flex; 
+    gap: 0vw; 
+}
+
+.task-edit-buttons button, .task-buttons button {
+    background-color: transparent;
+    border: none;
+    cursor: pointer;
+    transition: transform 0.3s;
+}
+
+.task-edit-buttons button:hover, .task-buttons button:hover {
+    transform: scale(0.9);
+}
+
+.cancel-edit-button img, .save-task-button img, .edit-button img, .delete-button img {
+    width: 1rem;
+    height: auto;
+}
+
+.pomodoro-count {
+    margin-top: 1vh;
+    font-size: 0.8rem;  
+    color: green;
+    text-align: left;
+    font-family: poppins-light;
+}
+
+#currentTasksList .task-separator, 
+#incomingTasksList .task-separator {
+    margin: 0vh;
+    border: none;
+    border-top: 1px solid #ccc;
+    width: 100%;
+    position: sticky;
+    top: 2vh;
+}
+
+.task-separator {
+    margin: 1vh 0vw;
+    border: none;
+    border-top: 1px solid #ccc;
+    width: 100%;
+}
+
+.task-edit-input {
+    width: 95%;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    padding: 0.2vw;
+    margin-top: 0;
+    font-size: 0.8rem;
+}
+
+.task-edit-actions {
+    display: flex;
+    justify-content: space-between;
+}
+
+/* =============
+    Adding Task  //wala inedit
+   ============= */
+
+.add-task-container {
+    background: white; 
+    border: 1px dashed #ccc; 
+    border-radius: 10px;
+    position: sticky;  
+    margin: 1vh 0vw;  
+    width: 100%;
+    box-sizing: border-box;
+    height: 15vh;
+    padding: 2vh 1vw;
+    box-shadow: 0 0.4vh 0.8vh rgba(0, 0, 0, 0.1);
+}
+
+.add-task-form{
+    width: 100%;
+}
+
+.task-name-input input {
+    border: none;
+    border-radius: 4px;
+    padding: 4%; 
+    outline: none; 
+    background-color: #f2f2f2; 
+    width: 100%; 
+    font-size: 0.8rem;
+    font-family: poppins-light;
+    color: #808080;
+    box-sizing: border-box; 
+}
+
+.task-name-input input:focus {
+    border-color: #007BFF; 
+    transition: border-color 0.3s; 
+}
+.task-inputs {
+    display: flex; 
+    align-items: center; 
+    gap: 1vh; 
+    margin-top: 1vh;
+}
+
+.task-inputs input[type="number"] {
+    width: 4wv;
+    background-color: #f2f2f2; 
+    border-radius: 5px;
+    color: #737373;
+    font-family: poppins-regular;
+    border: 1px solid #ccc;
+    padding: 1%; 
+    font-size: 0.8rem; 
+    text-align: center;
+}
+
+.task-inputs input[type="number"]::-webkit-inner-spin-button,
+.task-inputs input[type="number"]::-webkit-outer-spin-button {
+    width: 4vw;
+    height: 3vh; 
+    background-color: #e0e0e0; 
+    border-radius: 50%; 
+    opacity: 1; 
+    margin: 0; 
+}
+
+.task-inputs input[type="number"]:focus {
+    border-color: #7e7e7e;  
+    outline: none;  
+}
+
+.task-inputs button {
+    background-color: rgb(231, 143, 129);  
+    color: white; 
+    border: none;  
+    border-radius: 5px;  
+    padding: 1.5%;  
+    width: 5vw;
+    font-size: 1rem;  
+    cursor: pointer;  
+    transition: background-color 0.3s ease; 
+}
+
+.task-inputs button:hover {
+    background-color: rgba(231, 143, 129,0.7); 
+}
+
+.task-inputs button:active {
+    background-color: #ec8878;  
+}
+
+.pomodorolabel{
+    font-family: poppins-regular;
+    color: #737373;
+    font-size: 1rem;
+}
+
+.confirm-window{
+    display: none; 
+    position: fixed;
+    z-index: 1; 
+    left: 0;
+    top: 0;
+    width: 100%; 
+    height: 100%; 
+    background-color: rgba(0, 0, 0, 0.4); 
+}
+
+.confirm-window-content h4 {
+    text-align: center;
+    font-family: bubblebody;    
+    color: #737373;
+    margin: 0;
+}
+#confirmDeleteButton, 
+#confirmClearButton,
+#confirmUnsavedChangesButton, 
+#confirmCompleteTaskButton {
+    padding: 1vh 1vw;
+    font-family: poppins-semibold;
+    font-size: 1rem;
+    color: white;
+    background-color: rgb(231, 143, 129);
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+}
+
+#cancelDeleteButton, 
+#cancelClearButton, 
+#cancelUnsavedChangesButton, 
+#cancelCompleteTaskButton {
+    padding: 1vh 1vw;
+    font-family: poppins-semibold;
+    font-size: 1rem;
+    background: none;  
+    color: #7e7e7e;
+    border: none;
+    cursor: pointer;
+    transition: color 0.3s ease;
+}
+
+.confirm-window-content {
+    background-color: #fefefe;
+    border: 1px solid #888;
+    max-width: 35vw;
+    max-height: 55vh;
+    overflow-y: hidden;
+    border-radius: 20px;
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    padding: 2vh 2vw;
+    transform: translate(-50%, -50%);
+}
+
+.hidden {
+    display: none;
+}
+
+.new-task-name-saved-notification,
+.no-tasks-to-clear-notification {
+    position: fixed;
+    top: 5%;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: rgba(231, 143, 129, 0.8); /* Green background */
+    color: white;
+    padding: 0.5vh 1vw;
+    border-radius: 5px;
+    font-size: 1rem;
+    z-index: 1000;
+    transition: opacity 0.5s ease-out;
+    font-family: poppins-semibold;
+    justify-content: center;
+    display: flex;
+    align-items: center;
+    text-align: center;
+}
+
+@media (max-width: 1024px) and (orientation: landscape){
+    #currentTasksList {
+        height: 30%;
+    }
+
+    #incomingTasksList {
+        height: 69%;
+    }
+
+    .clear-button{
+        font-size: 0.5rem;
+        top: 2vh;
+    }
+    .tasks-label p{
+        font-size: 0.9rem;
+        margin-left: 1vw;
+    }
+
+    #currentTasksList p, 
+    #incomingTasksList p {
+        font-size: 0.7rem;
+    }
+
+    .no-tasks-message {
+        margin-top: 2vh;
+        font-size: 0.7rem;
+    }
+
+    .task-name {
+        line-height: 0.8;  
+        font-size: 0.7rem;
+    }
+
+    .task-edit-buttons, .task-buttons {
+        display: flex; 
+        gap: 0vw; 
+    }
+
+    .cancel-edit-button img, 
+    .save-task-button img, 
+    .edit-button img, 
+    .delete-button img {
+        width: 0.7rem;
+        height: auto;
+    }
+
+    .task-edit-input{
+        font-size: 0.7rem;
+    }
+
+    .pomodoro-count {
+        font-size: 0.6rem;
+    }
+
+    .task-name-input input {
+        font-size: 0.7rem;
+    }
+
+    .task-inputs{
+        margin-left: 0vw;
+    }
+    .pomodorolabel{
+        font-size: 0.8rem;
+    }
+    .task-inputs input[type="number"] {
+        width: 7vw;
+        height: 4vh;
+    }
+
+    .task-inputs button {
+        width: 12vw;
+        padding: 2%;  
+        font-size: 1rem;
+    }
+
+    .confirm-window-content h4,  .confirm-window2-content h4, .confirm-window3-content h4{
+        font-size: 1.2rem;
+        width: 100%;
+    }
+    #confirmDeleteButton, #confirmClearButton, #confirmUnsavedChangesButton, #confirmCompleteTaskButton {
+        font-size: 0.8rem;
+        width: 12vw;
+        padding: 0.5vh 1vw; 
+    }
+
+    #cancelDeleteButton, #cancelClearButton, #cancelUnsavedChangesButton, #cancelCompleteTaskButton{
+        font-size: 0.8rem;
+        padding: 0.5vh 0.5vw; 
+    }
+
+    .confirm-window-content, .confirm-window2-content, .confirm-window3-content{
+        max-width: 80vw;
+        max-height: 18vh;
+        padding: 1vh 2vw;
+    }
+}
+@media (max-width: 1024px) and (orientation: portrait){
+    
+    .clear-button {
+        top: 0.8vh;
+        right: 1.5vw;
+    }
+
+    .tasks{
+        height: 30vh;
+    }
+
+    #currentTasksList {
+        height: 23%;
+    }
+
+    #incomingTasksList {
+        height: 76%;
+    }
+
+    .tasks-label p{
+        font-size: 0.9rem;
+        margin-left: 1vw;
+    }
+
+    #currentTasksList p, 
+    #incomingTasksList p {
+        font-size: 0.7rem;
+        margin-right: 44vw;
+    }
+
+    #currentTasksList .task-separator,
+    #incomingTasksList .task-separator {
+        top: 1vh;
+    }
+
+    .no-tasks-message {
+        margin-top: 1vh;
+        font-size: 0.8rem;
+    }
+
+    .task-checkbox {
+        margin-left: 0.5vw;
+    }
+
+    .task-header {
+        margin-top: 0.7vh;
+    }
+
+    .task-name {
+        line-height: 0.8;  
+        font-size: 0.7rem;
+        margin-left: 1vw;
+    }
+
+    .task-edit-buttons, .task-buttons {
+        display: flex; 
+        gap: 0vw; 
+    }
+
+    .cancel-edit-button img, 
+    .save-task-button img, 
+    .edit-button img, 
+    .delete-button img {
+        width: 0.7rem;
+        height: auto;
+    }
+
+    .pomodoro-count {
+        margin-left: 1vw;
+        font-size: 0.6rem;
+        margin-top: 0.3vh;
+    }
+
+    .task-edit-input{
+        font-size: 0.7rem;
+    }
+
+    .tasks-label p{
+        font-size: 0.9rem;
+        margin-left: 1vw;
+    }
+
+    .task-edit-buttons, .task-buttons {
+        gap: 0.9vw; 
+    }
+    .cancel-edit-button img, 
+    .save-task-button img, 
+    .edit-button img, 
+    .delete-button img {
+        width: 0.8rem;
+        height: auto;
+        margin-right: 1vw;
+    }
+    .task-edit-input{
+        font-size: 0.7rem;
+    }
+
+    .add-task-container {
+        height: 10vh;
+        padding: 0vh 2vw;
+    }
+
+    .add-task-form{
+        margin: 1vh 1vw;
+    }
+    .task-name-input input {
+        padding: 1.1vh 0; 
+        margin-top: 1vh;
+        font-size: 0.7rem;
+    }
+
+    .task-inputs{
+        margin-left: 0vw;
+    }
+    .pomodorolabel{
+        font-size: 1rem;
+    }
+    .task-inputs input[type="number"] {
+        width: 10vw;
+        height: 4vw;
+    }
+
+    .task-inputs input[type="number"]::-webkit-inner-spin-button,
+    .task-inputs input[type="number"]::-webkit-outer-spin-button {
+        width: 3vw;
+    }
+    .task-inputs button {
+        width: 12vw;
+        padding: 2%;  
+        font-size: 1rem;
+    }
+
+    .confirm-window-content h4,  .confirm-window2-content h4, .confirm-window3-content h4{
+        font-size: 1.4rem;
+        width: 100%;
+    }
+    #confirmDeleteButton, #confirmClearButton, #confirmUnsavedChangesButton, #confirmCompleteTaskButton {
+        font-size: 1rem;
+        width: 18vw;
+        padding: 0.5vh 1vw; 
+    }
+
+    #cancelDeleteButton, #cancelClearButton, #cancelUnsavedChangesButton, #cancelCompleteTaskButton{
+        font-size: 1rem;
+        padding: 0.5vh 0.5vw; 
+    }
+
+    .confirm-window-content, .confirm-window2-content, .confirm-window3-content{
+        max-width: 80vw;
+        max-height: 18vh;
+        padding: 1vh 2vw;
+    }
+
+}
+
+@media (max-width: 768px) {
+    .new-task-name-saved-notification,
+    .no-tasks-to-clear-notification {
+        top: 9%;
+        font-size: 0.8rem;
+    }
+
+    .clear-button{
+        font-size: 0.6rem;
+        right: 1.5vw;
+    }
+    .tasks-label p{
+        font-size: 0.9rem;
+        margin-left: 1vw;
+    }
+
+    #currentTasksList {
+        height: 28%;
+    }
+
+    #currentTasksList p {
+        margin-right: 0;
+    }
+
+    #incomingTasksList {
+        height: 71.5%;
+    }
+
+    #incomingTasksList p {
+        margin-right: 29vw;
+    }
+
+    .no-tasks-message {
+        margin-top: 1vh;
+    }
+
+    .add-task-container {
+        height: 10vh;
+        padding: 0vh 2vw;
+    }
+
+    .add-task-form{
+        margin: 1vh 1vw;
+    }
+    .task-name-input input {
+        padding: 1.1vh 0; 
+        margin-top: 1vh;
+        font-size: 0.7rem;
+    }
+
+    .task-inputs{
+        margin-left: 0vw;
+    }
+    .pomodorolabel{
+        font-size: 1rem;
+    }
+    .task-inputs input[type="number"] {
+        width: 10vw;
+        height: 4vw;
+    }
+
+    .task-inputs input[type="number"]::-webkit-inner-spin-button,
+    .task-inputs input[type="number"]::-webkit-outer-spin-button {
+        width: 3vw;
+    }
+    .task-inputs button {
+        width: 12vw;
+        padding: 2%;  
+        font-size: 1rem;
+    }
+
+    .confirm-window-content h4,  .confirm-window2-content h4, .confirm-window3-content h4{
+        font-size: 1.2rem;
+        width: 100%;
+    }
+    #confirmDeleteButton, #confirmClearButton, #confirmUnsavedChangesButton, #confirmCompleteTaskButton {
+        font-size: 0.8rem;
+        width: 18vw;
+        padding: 0.5vh 1vw; 
+    }
+
+    #cancelDeleteButton, #cancelClearButton, #cancelUnsavedChangesButton, #cancelCompleteTaskButton{
+        font-size: 0.8rem;
+        padding: 0.5vh 0.5vw; 
+    }
+
+    .confirm-window-content, .confirm-window2-content, .confirm-window3-content{
+        max-width: 80vw;
+        max-height: 18vh;
+        padding: 1vh 2vw;
+    }
+
+}
+
+@media (max-width: 480px) {
+    .new-task-name-saved-notification,
+    .no-tasks-to-clear-notification {
+        top: 7%;
+        font-size: 0.7rem;
+    }
+
+    .tasks{
+        height: 30vh;
+    }
+    .tasks-label{
+        font-size: 0rem;
+    }
+
+    #currentTasksList, 
+    #incomingTasksList {
+        padding: 0vh 1vw;
+    }
+
+    #currentTasksList {
+        height: 30%;
+    }
+
+    #incomingTasksList {
+        height: 69%;
+    }
+
+    .clear-button {
+        font-size: 0.5rem;
+        right: 2vw;
+    }
+
+    #currentTasksList p, 
+    #incomingTasksList p {
+        font-size: 0.6rem;
+        margin-left: 1vw;
+        margin-right: 37vw;
+    }
+
+    .no-tasks-message {
+        font-size: 0.6rem;
+    }
+
+    .task-checkbox {
+        margin: auto 0.5vw; 
+    }
+
+    .task-name {
+        font-size: 0.6rem;
+    }
+
+    .task-edit-buttons, .task-buttons {
+        gap: 1vw; 
+    }
+    .cancel-edit-button img, 
+    .save-task-button img, 
+    .edit-button img, 
+    .delete-button img {
+        width: 0.7rem;
+        height: auto;
+        margin-right: 1vw;
+    }
+    .task-edit-input{
+        font-size: 0.7rem;
+    }
+    .pomodoro-count {
+        font-size: 0.6rem;
+        margin-top: 0.2vh;
+    }
+
+    .add-task-container {
+        height: 12vh;
+        padding: 1vh 3vw;
+        align-items: center;
+    }
+
+    .add-task-form{
+        align-items: center;
+        justify-content: center;
+    }
+    .task-name-input input {
+        padding: 1vh 0; 
+        margin-top: 0vh;
+        font-size: 0.7rem;
+    }
+
+    .task-inputs{
+        margin-left: 0vw;
+    }
+    .pomodorolabel{
+        font-size: clamp(0.7rem,10vw,0.8rem);
+    }
+    .task-inputs input[type="number"] {
+        width: 18vw;
+        height: clamp(2vh,3vh,3vh);
+    }
+
+    .task-inputs input[type="number"]::-webkit-inner-spin-button,
+    .task-inputs input[type="number"]::-webkit-outer-spin-button {
+        width: 4vw;
+    }
+    .task-inputs button {
+        width: 22vw;
+        padding: 2%;  
+        font-size: 0.8rem;
+    }
+
+    .confirm-window-content h4,  .confirm-window2-content h4, .confirm-window3-content h4{
+        font-size: 1rem;
+        width: 100%;
+    }
+    #confirmDeleteButton, #confirmClearButton, #confirmUnsavedChangesButton, #confirmCompleteTaskButton {
+        font-size: 0.6rem;
+        width: 16vw;
+        padding: 0.5vh 1vw; 
+    }
+
+    #cancelDeleteButton, #cancelClearButton, #cancelUnsavedChangesButton, #cancelCompleteTaskButton{
+        font-size: 0.6rem;
+        padding: 0.5vh 0.5vw; 
+    }
+
+    .confirm-window-content, .confirm-window2-content, .confirm-window3-content{
+        max-width: 80vw;
+        max-height: 19vh;
+        padding: 1vh 2vw;
+    }
+
+}
+
+@media (max-width:375px) {
+    .tasks{
+        height: 25vh;
+    }
+
+    #currentTasksList {
+        height: 40%;
+    }
+
+    #incomingTasksList {
+        height: 59%;
+    }
+
+    #incomingTasksList p { 
+        margin-right: 32vw;
+    }
+
+}

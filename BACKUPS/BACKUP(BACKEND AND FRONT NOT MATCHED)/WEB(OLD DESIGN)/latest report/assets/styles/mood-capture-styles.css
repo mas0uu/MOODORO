@@ -1,0 +1,183 @@
+#moodCaptureWindow 
+{
+    display: none;
+}
+
+.mood-capture-window-content {
+    background-color: #fefefe;
+    border: 1px solid #888;
+    max-width: 50vw;
+    width: 100%;
+    max-height: 85vh;
+    height: auto;
+    overflow: hidden;
+    border-radius: 20px;
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    display: flex;
+    flex-direction: column;  
+    justify-content: flex-start;
+    align-items: center; 
+    padding: 2vh 0vw;
+}
+
+.mood-capture-photo{
+    width: 100%;
+    height: auto;
+    max-width: 100vw;   
+    max-height: 50vh;   
+    object-fit: contain;   
+    margin: 0;
+    padding: 1vh 0vw;
+}
+.mood-capture-window-content h2 {
+    text-align: center;
+    font-family: bubblebody;
+    color: #737373;
+}
+
+.mood-capture-options-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    width: 100%; 
+    padding: 0;
+    margin: 0;
+}
+
+.cancel-option {
+    position: absolute;
+    left: 0; 
+    display: flex;
+    align-items: center;
+}
+
+.capture-option {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+
+.capture-icon{
+    width: 2.5vw;
+    height: auto;
+
+}
+
+.capture-icon:active, button:active{
+    transform: scale(0.90);  
+}
+
+#mc-cancelButton {
+    padding: 0 2vw;
+    font-size: clamp(0.8rem, 10vw, 1rem);
+    font-family: poppins-semibold;
+    background: none;
+    color: #737373;
+    border: none;
+    cursor: pointer;
+    transition: color 0.3s ease;
+    display: flex;
+    align-items: center; 
+}
+
+/**end of capture**/
+
+@media (max-width: 1200px) {
+
+    .mood-capture-window-content{
+        max-width: 80vw;
+        max-height: 80vh;
+        width: 80vw;            /* Explicitly set width to avoid conflicts */
+        height: auto;     
+    }
+
+
+    .mood-capture-window-content h2{
+        margin-bottom: 0vh;
+    }
+   
+    .mood-capture-photo{
+        object-fit: cover;
+    }
+
+}
+@media (max-width: 1024px) and (orientation:landscape) {
+    
+    .mood-capture-window-content {
+        max-width: 75vw;
+        max-height: 82vh;
+    }
+
+    #mc-cancelButton {
+        font-size: 0.8rem;
+    }
+}
+@media (max-width: 1024px) and (orientation:portrait) {
+    .mood-capture-window-content {
+        max-width: 90vw;
+        max-height: 90vh;
+        padding: 1vh 0vw;
+    }
+
+    .mood-capture-window-content h2 {
+        font-size: 1.2rem; 
+    }
+    .mood-capture-photo {
+        height: 100vh;
+        width: 100vw;  
+    }
+
+    .capture-icon{
+        width: 4vw;
+    }
+}
+
+@media (max-width: 768px) {
+    .mood-capture-window-content {
+        max-width: 90vw;
+        max-height: 80vh;
+        padding: 1vh 0vw; /* Adjust the padding to make the content more centered */
+    }
+
+    .mood-capture-window-content h2 {
+        font-size: 1rem; 
+    }
+
+    .mood-capture-options-container {
+        padding: 0vh 0;
+    }
+
+
+    #mc-cancelButton {
+        padding: 0 3vw;
+    }
+
+    .capture-icon {
+        width: 5vw; /* Adjust the icon size for smaller screens */
+    }
+}
+
+@media (max-width: 480px){
+    .mood-capture-window-content {
+        max-width: 100vw;
+        max-height: 70vh;
+    }
+
+    .mood-capture-window-content h2 {
+        font-size: 1rem; 
+    }
+
+    .cancel-option{
+        left: 2%;
+    }
+
+    #mc-cancelButton {
+        font-size: 0.6rem;
+        padding: 0.5vh 1vw;
+    }
+}

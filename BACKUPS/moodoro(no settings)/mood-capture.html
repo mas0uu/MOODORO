@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Moodoro: A platform to manage your moods and tasks!">
+    <meta name="keywords" content="mood, settings, report, user">
+    <title>Moodoro</title>
+    <link rel="stylesheet" href="assets/styles/mood-capture-styles.css">
+    <link rel="stylesheet" href="assets/styles/mood-warning-styles.css">
+    <style>
+        video,
+        canvas,
+        img {
+          max-width: 640px;
+        }
+  
+        #video {
+          display: block;
+        }
+  
+        #capture {
+          display: block;
+          margin: 10px auto;
+        }
+  
+        #myImg {
+          display: none; /* Hidden initially, shown after face detection */
+        }
+  
+        #output {
+          margin-top: 20px;
+          font-size: 18px;
+          font-family: Arial, sans-serif;
+          color: #333;
+        }
+  
+        #retake {
+          display: none; /* Hidden initially, shown after photo capture */
+        }
+      </style>
+
+</head>
+
+
+
+
+<body>
+
+    <div id="moodCaptureWindow" class="window">
+        <div class="mood-capture-window-content">
+            <h2>Mood Tracker</h2>
+            <video id="video" width="1000" height="480" class="mood-capture-photo" autoplay></video>
+            <!-- Output for Detected Face Expressions -->
+            <!-- <div id="output"></div> -->
+            <div class="mood-capture-options-container">   
+                    <div class="cancel-option">
+                      <button id="mc-cancelButton" onclick="cancelMood1()">CANCEL</button>
+                    </div>
+                    <div class="capture-option">  
+                            <img src="assets/images/capture.png" alt="mood" class="capture-icon" id="capture" onclick="captureMood()"> 
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <div id="moodWarningWindow1" class="window">
+      <div class="mood-warning-window-content-1">
+          <h2>WARNING!</h2>
+          <h3>Are you sure you want to cancel this session? Moodoro won't function unless you proceed.</h3>
+
+              <div class="mw-button-group-1">  
+                  <button id="mw-goBackButton-1" onclick="cancelExit1()">GO BACK</button>
+                  <button id="mw-exitButton-1" onclick="continueToMainPage1()">EXIT</button>
+              </div>
+      </div>
+    </div>
+
+</body>
+
+
+
+<script>
+  // Cancel mood capture and return to the main page
+  function cancelMood1() {
+      document.getElementById('moodCaptureWindow').style.display = 'none';
+      document.getElementById('moodWarningWindow1').style.display = 'block';
+  }
+
+  // Show the Mood Initial Result pop-up
+  function captureMood() {
+    document.getElementById('moodCaptureWindow').style.display = 'none'; // Hide the mood capture window
+    setTimeout(function() {
+        document.getElementById('moodResultWindow').style.display = 'block'; // Show the mood result pop-up
+    }, 125); 
+}
+
+
+  function cancelExit1() {
+      document.getElementById('moodWarningWindow1').style.display = 'none';
+      document.getElementById('moodCaptureWindow').style.display = 'block';  // This will go back to the correct window
+  }
+
+  function continueToMainPage1() {
+    const tracks = stream.getTracks();
+    tracks.forEach(track => track.stop());  // Stop all video tracks
+    video.style.display = "none";  // Hide the video feed
+    captureButton.style.display = "none";  // Hide the capture button
+    retakeButton.style.display = "block";  // Show the retake button
+    document.getElementById('moodWarningWindow1').style.display = 'none';
+    }
+
+</script>
+<script src="./assets/script/face-api.min.js"></script>
+</html>
+

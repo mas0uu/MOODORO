@@ -1,0 +1,165 @@
+#moodWarningWindow, #moodWarningWindow1 {
+    display: none;
+}
+
+.mood-warning-window-content, 
+.mood-warning-window-content-1 {
+    background-color: #fefefe;
+    border: 1px solid #888;
+    width: 50vw;
+    height: 23vh;
+    overflow: hidden;
+    border-radius: 20px;
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    padding: 1.5vh 2.5vw;
+    transform: translate(-50%, -50%);
+    display: flex;
+    flex-direction: column;  
+}
+
+.mood-warning-window-content h2,
+.mood-warning-window-content h3,
+.mood-warning-window-content-1 h2,
+.mood-warning-window-content-1 h3 {
+    text-align: center;
+    font-family: bubblebody;
+    color: #737373;
+    line-height: 1.5;
+    margin: 0;
+}
+
+.mw-button-group,
+.mw-button-group-1 {
+    display: flex;
+    justify-content: center;  
+    vertical-align: center;
+    gap: 1vw;
+    margin-top: 1vh;
+}
+
+button:active{
+    transform: scale(0.90); /* Slightly reduces size for press effect */
+}
+
+#mw-goBackButton,
+#mw-goBackButton-1 {
+    padding: 1vh 1vw;
+    font-size: 1rem;
+    font-family: poppins-semibold;
+    color: white;
+    background-color: rgb(231, 143, 129);
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    display: flex;
+    transition: transform 0.3s ease;
+}
+
+#mw-exitButton,
+#mw-exitButton-1 {
+    padding: 1vh 0;
+    font-size: 1rem;
+    font-family: poppins-semibold;
+    background: none;
+    color: #7e7e7e;
+    border: none;
+    cursor: pointer;
+    transition: color 0.3s ease;
+    display: flex;
+}
+
+/**end of mood warning**/
+
+@media (max-width: 2000px) {
+
+    .mood-warning-window-content, 
+    .mood-warning-window-content-1 {
+        height: 26vh;    
+    }
+}
+
+@media (max-width: 1024px) and (orientation:landscape){
+
+    .mood-warning-window-content,
+    .mood-warning-window-content-1 {
+        width: 60vw;  
+        height: 22vh;
+    }
+
+    .mood-warning-window-content h2,
+    .mood-warning-window-content-1 h2 {
+        font-size: 1.2rem;
+    }
+
+    .mood-warning-window-content h3,
+    .mood-warning-window-content-1 h3{
+        font-size: 1.1rem;
+    }
+
+    #mw-goBackButton, 
+    #mw-goBackButton-1,
+    #mw-exitButton,
+    #mw-exitButton-1 {
+        font-size: 0.8rem;
+        padding: 0.5vh 2vw;
+    }
+
+}
+
+@media (max-width: 1024px) and (orientation:portrait){
+
+    .mood-warning-window-content,
+    .mood-warning-window-content-1 {
+        width: 70vw;  
+        height: 17vh;
+        padding: 1vh 1vw;
+    }
+}
+
+@media (max-width: 768px) {
+
+    .mood-warning-window-content,
+    .mood-warning-window-content-1 {
+        width: 70vw;  
+        height: 35vw;
+        padding: 2vh 2vw;
+    }
+}
+@media (max-width: 480px) {
+
+    .mood-warning-window-content,
+    .mood-warning-window-content-1 {
+        width: 70vw;  
+        height: 15vh;
+        padding: 2vh 2vw;
+    }
+
+    .mood-warning-window-content h2,
+    .mood-warning-window-content-1 h2 {
+        font-size: 0.9rem;
+    }
+
+    .mood-warning-window-content h3,
+    .mood-warning-window-content-1 h3{
+        font-size: 0.8rem;
+    }
+
+    #mw-goBackButton, 
+    #mw-goBackButton-1,
+    #mw-exitButton,
+    #mw-exitButton-1 {
+        font-size: 0.6rem;
+        padding: 1vh 2vw;
+    }
+}
+
+@media (max-width: 375px) {
+
+    .mood-warning-window-content,
+    .mood-warning-window-content-1 {
+        height: 21vh;
+    }
+}
+

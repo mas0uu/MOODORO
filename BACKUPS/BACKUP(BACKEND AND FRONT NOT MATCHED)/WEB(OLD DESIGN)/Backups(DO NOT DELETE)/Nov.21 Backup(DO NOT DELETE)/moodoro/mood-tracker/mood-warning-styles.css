@@ -1,0 +1,110 @@
+@font-face {
+    font-family: bubblebody;
+    src: url(fonts/font.ttf);
+}
+
+@font-face {
+    font-family: poppins-light;
+    src: url(fonts/Poppins-Light.ttf);
+}
+
+@font-face {
+    font-family: poppins-regular;
+    src: url(fonts/Poppins-Regular.ttf);
+}
+
+@font-face {
+    font-family: poppins-thin;
+    src: url(fonts/Poppins-Thin.ttf);
+}
+
+@font-face {
+    font-family: poppins-semibold;
+    src: url(fonts/Poppins-SemiBold.ttf);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: linear-gradient(to bottom, #b7e0ff, #fff5cd);
+    background-attachment: fixed;
+}
+
+/**mood warning**/
+.mood-warning-window {
+    position: fixed;
+    z-index: 1;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.4);
+}
+
+.mood-warning-window-content {
+    background-color: #fefefe;
+    border: 1px solid #888;
+    width: 27vw;
+    height: 30vh;
+    overflow-y: hidden;
+    border-radius: 20px;
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    padding: 2vh 2vw;
+    transform: translate(-50%, -50%);
+    display: flex;
+    flex-direction: column;  
+    justify-content: space-between;
+}
+
+.mood-warning-window h2,
+.mood-warning-window h3 {
+    text-align: center;
+    font-family: bubblebody;
+    color: #737373;
+    gap: 0;
+    line-height: 1.5;
+}
+
+.button-group {
+    margin-top: 1vh;
+    display: flex;
+    justify-content: center;
+    gap: 1vw;
+}
+
+button:active{
+    transform: scale(0.90); /* Slightly reduces size for press effect */
+}
+
+#saveButton {
+    padding: 1vh 3vw;
+    font-size: 1rem;
+    font-family: poppins-semibold;
+    color: white;
+    background-color: rgb(231, 143, 129);
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    display: flex;
+    transition: transform 0.3s ease;
+}
+
+#dontsaveButton {
+    padding: 1vh 0;
+    font-size: 1rem;
+    font-family: poppins-semibold;
+    background: none;
+    color: #7e7e7e;
+    border: none;
+    cursor: pointer;
+    transition: color 0.3s ease;
+    display: flex;
+}
+
+/**end of mood warning**/

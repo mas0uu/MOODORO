@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Moodoro: A platform to manage your moods and tasks!">
+    <meta name="keywords" content="mood, settings, report, user">
+    <title>Moodoro</title>
+    <link rel="stylesheet" href="assets/styles/mood-result-styles.css">
+
+    <style>
+        #results {
+          display: none;
+        }
+
+        .mr-button-group button {
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        /* Hidden state for button group */
+        .hidden {
+            display: none;
+        }
+
+
+        .result-container {
+        text-align: center;
+        }
+
+        .result-container h4 {
+            text-align: center; /* Ensure the text within h4 is centered */
+            margin: 0; /* Optional: Remove any default margin to avoid misalignment */
+            display: inline-block; /* Ensures the h4 is treated like an inline element */
+        }
+
+      </style>
+</head>
+
+
+<body>
+
+    <div id="moodResultWindow" class="window">
+        <div class="mood-result-window-content">
+            <img id="resultPhoto" alt="mood" class="mood-result-photo">
+
+            <div class="result-container" style="text-align: center;">
+                
+                <div id="loading">
+                    <h4>Calculating Result</h4>
+                    <img src="assets/images/bar-penguin.gif" style="max-width: 100%; height: 40vh;">
+                </div>
+            
+                <div id="results">
+                    <h4>Mood Result</h4>
+                    <img src="assets/images/sample-mood.png" alt="mood-icon" class="mood-result-icon">
+                    <div id="output"></div>
+                </div>
+            </div>
+            
+
+        </div>
+            
+            <div class="mr-button-group hidden" id="button-group">  
+                <button id="mr-saveButton" onclick="saveMood()">SAVE</button>
+                <button id="mr-againButton" onclick="captureAgain()">AGAIN</button>
+            </div>
+    </div>
+</body>
+
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const output = document.getElementById("output");
+    const loading = document.getElementById("loading");
+    const results = document.getElementById("results");
+    const buttonGroup = document.getElementById("button-group");
+    const saveButton = document.getElementById("mr-saveButton");
+
+    // Function to check if the output has content
+    function checkOutput() {
+        const outputText = output.innerText.trim(); // Get the text content of the output
+        
+        if (outputText !== "") {
+            setTimeout(() => {
+            if (outputText === "No face detected.") {
+                // Hide the save button if the output is "No face detected."
+                saveButton.style.display = 'none';
+            } else {
+                saveButton.style.display = 'block';
+                }
+            loading.style.display = "none"; // Hide the loading div
+            results.style.display = "block"; // Show the results div
+            buttonGroup.classList.remove("hidden"); // Show the button group
+            }, 1500);
+        }
+    }
+
+    // Use a MutationObserver to detect changes in the output element
+    const observer = new MutationObserver(checkOutput);
+
+    observer.observe(output, { childList: true, subtree: true });
+});
+
+  </script>
+  
+
+
+</html>

@@ -1,0 +1,67 @@
+@font-face {
+    font-family: bubblebody;
+    src: url(fonts/font.ttf);
+}
+
+@font-face {
+    font-family: poppins-light;
+    src: url(fonts/Poppins-Light.ttf);
+}
+
+@font-face {
+    font-family: poppins-regular;
+    src: url(fonts/Poppins-Regular.ttf);
+}
+
+@font-face {
+    font-family: poppins-thin;
+    src: url(fonts/Poppins-Thin.ttf);
+}
+
+@font-face {
+    font-family: poppins-semibold;
+    src: url(fonts/Poppins-SemiBold.ttf);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: linear-gradient(to bottom, #b7e0ff, #fff5cd);
+    background-attachment: fixed;
+}
+
+/**mood hooray**/
+.mood-hooray-window {
+    position: fixed;
+    z-index: 1;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.4);
+}
+
+.mood-hooray-window-content {
+    background-color: rgba(254, 254, 254, 0.85);  
+    border: 1px solid #888;
+    width: 27vw;
+    height: 13vh;
+    border-radius: 20px;
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    padding: 2vh 2vw;
+    transform: translate(-50%, -50%);
+}
+
+.mood-hooray-window-content h2{
+    text-align: center;
+    font-family: bubblebody;
+    color: #737373;
+    line-height: 1.5;
+}
+/**end of mood hooray**/

@@ -1,0 +1,256 @@
+<link rel="stylesheet" href="assets/styles/settings-styles.css">
+<script src="assets/script/settings-script.js"></script>
+
+
+
+<div id="settingsWindow" class="window">
+    <div class="window-content">
+        <span class="close" onclick="closeWindow('settingsWindow')">
+            <img src="assets/images/close.png" alt="Close" class="close-icon">
+        </span>
+        
+        <h3>Settings</h3>
+        <hr>
+        
+        <div class="settings-container">
+            
+            <div class="settings-list">
+
+                <button class="settings-item-active" onclick="toggleActive(this); toggleConfig('settingsConfig')">
+                    <img src="assets/images/timer-g.png" alt="timer-icon" class="settings-icon"> TIMER
+                </button>
+
+                <button onclick="toggleActive(this); toggleConfig('alertsConfig')"> 
+                    <img src="assets/images/alerts-g.png" alt="alerts-icon" class="settings-icon"> ALERTS
+                </button>
+
+                <button onclick="toggleActive(this); toggleConfig('soundConfig')"> 
+                    <img src="assets/images/sound-g.png" alt="sound-icon" class="settings-icon"> SOUND
+                </button>
+
+                <button onclick="toggleActive(this); toggleConfig('visualStyleConfig')">
+                    <img src="assets/images/visuals-g.png" alt="visuals-icon" class="settings-icon"> VISUAL STYLE
+                </button>
+
+            </div>
+
+            <div class="vertical-line"></div>
+            
+            <div class="config-display">
+                <div id="settingsConfig" class="config">
+                        
+                        <div class="settings-description">            
+                            <h4>Customize Your Pomodoro</h4>
+                        </div>
+
+                        <div class="settings-options">
+                            <div class="setting-item">
+                                <p>Pomodoro</p>
+                                    <select id="work-interval" class="custom-select time-select">
+                                        <option value="0.15">0.15</option>
+                                        <option value="25">25</option>
+                                        <option value="30">30</option>
+                                        <option value="45">45</option>
+                                        <option value="60">60</option>
+                                    </select>
+
+                            </div>
+
+                            <div class="setting-item">
+                                <p>Short Break</p>
+                                
+                                    <select id="short-break" class="custom-select time-select">
+                                        <option value="0.05">0.05</option>
+                                        <option value="5">5</option>
+                                        <option value="6">6</option>
+                                        <option value="7">7</option>
+                                        <option value="8">8</option>
+                                        <option value="9">9</option>
+                                        <option value="10">10</option>
+                                    </select>
+
+                            </div>
+
+                            <div class="setting-item">
+                                <p>Long Break</p>
+
+                                    <select id="long-break" class="custom-select time-select">
+                                        <option value="0.1">0.1</option>
+                                        <option value="15">15</option>
+                                        <option value="20">20</option>
+                                        <option value="30">30</option>
+                                    </select>
+
+                            </div>
+                        </div>
+
+                        <div class="changes-button-container">
+                            <button id="applyChangesButton1" class ="apply-changes-btn">Apply Changes</button>
+                            <button id="resetChangesButton1" class ="reset-changes-btn">Reset</button>
+                        </div>
+                </div>
+
+                <div id="alertsConfig" class="config" style="display: none;">
+                    <div class="settings-description">            
+                        <h4>Enable Alerts</h4>
+                        
+                            <div class="settings-controls">
+                                <label class="switch">
+                                    <input type="checkbox">
+                                    <div class="slider"></div>
+                                </label>
+                            </div>
+                    </div>
+
+                    <div class="checkbox-options">
+                        <div class="checkbox-option">
+                            <label>
+                                <input type="checkbox" class="styled-checkbox"> 
+                                <span class="styled-checkbox"></span> <!-- Add a span for the styled checkbox -->
+                                <p>Pomodoro Start Alert</p>
+                            </label>
+                        </div>
+
+                        <div class="checkbox-option">
+                            <label>
+                                <input type="checkbox" class="styled-checkbox"> 
+                                <span class="styled-checkbox"></span> <!-- Add a span for the styled checkbox -->
+                                <p>Pomodoro End Alert</p>  
+                            </label> 
+                        </div> 
+                            
+                        <div class="checkbox-option">
+                            <label>
+                                <input type="checkbox" class="styled-checkbox"> 
+                                <span class="styled-checkbox"></span> <!-- Add a span for the styled checkbox -->
+                                <p>Task Due Alert</p>  
+                            </label>
+                        </div> 
+
+                        <div class="checkbox-option">
+                            <label>
+                                <input type="checkbox" class="styled-checkbox"> 
+                                <span class="styled-checkbox"></span> <!-- Add a span for the styled checkbox -->
+                                <p>Break Alert</p>   
+                            </label>
+                        </div> 
+
+                        <div class="checkbox-option">
+                            <label>
+                                <input type="checkbox" class="styled-checkbox"> 
+                                <span class="styled-checkbox"></span> <!-- Add a span for the styled checkbox -->
+                                <p>Break End Alert</p>   
+                            </label>
+                        </div> 
+                    </div>
+
+                    <div class="setting-item-alerts">
+                        <p>Reminder Notifications</p>
+                        <select class="custom-select alerts-select-2">
+                            <option value="">Last</option>
+                            <option value="">Every</option>
+                        </select>
+
+                        <select class="custom-select alerts-select">
+                            <option value="1">1 min</option>
+                            <option value="2">2 min</option>
+                            <option value="3">3 min</option>
+                            <option value="4">4 min</option>
+                            <option value="5">5 min</option>
+                            <option value="6">6 min</option>
+                            <option value="7">7 min</option>
+                            <option value="8">8 min</option>
+                            <option value="9">9 min</option>
+                            <option value="10">10 min</option>
+                        </select>
+                    </div>                         
+                    <div class="changes-button-container">
+                    <button id="applyChangesButton2" class ="apply-changes-btn">Apply Changes</button>
+                    <button id="resetChangesButton2" class ="reset-changes-btn">Reset</button>
+                </div>
+                </div>
+
+                <div id="soundConfig" class="config" style="display: none;">
+
+                    <div class="setting-item-sound">
+                        <label>Sound for Timer End</label>
+                        <input type="range" min="0" max="100" value="50">
+                        <select class="custom-select sound-select">
+                            <option value="Sound 1">Sound 1</option>
+                            <option value="Sound 2">Sound 2</option>
+                            <option value="Sound 3">Sound 3</option>
+                        </select>
+                    </div>
+
+                    <div class="setting-item-sound">
+                        <label>Sound for Timer Start</label>
+                        <input type="range" min="0" max="100" value="50">
+                        <select class="custom-select sound-select">
+                            <option value="Sound 1">Sound 1</option>
+                            <option value="Sound 2">Sound 2</option>
+                            <option value="Sound 3">Sound 3</option>
+                        </select>
+                    </div>
+
+                    <div class="setting-item-sound">
+                        <label>Alarm Sound</label>
+                        <input type="range" min="0" max="100" value="50">
+                        <select class="custom-select sound-select">
+                            <option value="Sound 1">Sound 1</option>
+                            <option value="Sound 2">Sound 2</option>
+                            <option value="Sound 3">Sound 3</option>
+                        </select>
+                    </div>
+                    
+
+                    <div class="settings-description">            
+                        <h4>Enable Clock Sounds</h4>
+                        
+                        <div class="settings-controls">
+                                <label class="switch" onclick="toggleSwitch()">
+                                <input type="checkbox">
+                                <div class="slider"></div>
+                        </div>
+                    </div> 
+
+                    <div class="setting-item-sound">
+                        <label>Ticking Sound Speed</label>
+                            <input type="range" min="0" max="100" value="50">
+                            <select class="custom-select sound-select">
+                                <option value="15">15</option>
+                                <option value="20">20</option>
+                                <option value="30">30</option>
+                            </select>
+                        </div>
+                    
+                    <div class="changes-button-container">
+                        <button id="applyChangesButton3" class ="apply-changes-btn">Apply Changes</button>
+                        <button id="resetChangesButton3" class ="reset-changes-btn">Reset</button>
+                    </div>
+                </div>
+
+
+
+                <div id="visualStyleConfig" class="config" style="display: none;">
+
+                    <div class="settings-description">            
+                        <h4 class="vs-label">Choose Your Theme</h4>
+                                <div class="color-boxes">
+                                    <div class="color-box theme-1"></div>
+                                    <div class="color-box theme-2"></div>
+                                    <div class="color-box theme-3"></div>
+                                    <div class="color-box theme-4"></div>
+                                    <div class="color-box theme-5"></div>
+                                </div>
+
+                    </div>
+                    <div class="changes-button-container">
+                        <button id="applyChangesButton4" class ="apply-changes-btn">Apply Changes</button>
+                        <button id="resetChangesButton4" class ="reset-changes-btn">Reset</button>
+                </div>  
+                </div>
+                
+            </div>     
+        </div>
+    </div>        
+</div>

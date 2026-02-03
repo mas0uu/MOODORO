@@ -1,0 +1,161 @@
+@font-face {
+    font-family: bubblebody;
+    src: url(fonts/font.ttf);
+}
+
+@font-face {
+    font-family: poppins-light;
+    src: url(fonts/Poppins-Light.ttf);
+}
+
+@font-face {
+    font-family: poppins-regular;
+    src: url(fonts/Poppins-Regular.ttf);
+}
+
+@font-face {
+    font-family: poppins-thin;
+    src: url(fonts/Poppins-Thin.ttf);
+}
+
+@font-face {
+    font-family: poppins-semibold;
+    src: url(fonts/Poppins-SemiBold.ttf);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: linear-gradient(to bottom, #b7e0ff, #fff5cd);
+    background-attachment: fixed;
+}
+
+/**mood detection notice**/
+.moodDN-window {
+    position: fixed;
+    z-index: 1;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.4);
+}
+
+.moodDN-window-content {
+    background-color: #fefefe;
+    border: 1px solid #888;
+    width: 37vw;
+    height: 32vh;
+    overflow-y: hidden;
+    border-radius: 20px;
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    padding: 2vh 2vw;
+    transform: translate(-50%, -50%);
+    display: flex;
+    flex-direction: column;  
+    justify-content: space-between;
+}
+
+.moodDN-window-content h2,
+.moodDN-window-content h3 {
+    text-align: center;
+    font-family: bubblebody;
+    color: #737373;
+    line-height: 1.5;
+}
+
+.moodDN-options-container {
+    display: flex;
+    flex-direction: column; 
+    justify-content: space-between;
+}
+
+.moodDN-options {
+    display: flex;
+}
+
+.checkbox-option {
+    display: flex;  
+    align-items: center; 
+    margin-right: 1vw;
+}
+
+.styled-checkbox {
+    width: 2vh;
+    height: 2vh;
+    border: 1px solid #737373;
+    border-radius: 50%;
+    cursor: pointer;
+    background-color: #f2f2f2;
+    transition: background-color 0.3s;
+    margin-right: 1vw;
+}
+
+.checkbox-option label {
+    color: #737373;
+    font-family: poppins-regular;  
+    display: flex; 
+    align-items: center; 
+    font-size: 1.2rem;
+}
+
+.checkbox-option input {
+    display: none;  
+}
+
+.checkbox-option input:checked + .styled-checkbox {
+    background-color: rgb(231, 143, 129);
+    border-color: rgb(231, 143, 129);
+}
+
+.checkbox-option input:checked + .styled-checkbox:after {
+    content: '';
+    position: relative;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    background-color: white;
+}
+
+.button-group {
+    display: flex;
+    justify-content: flex-end;  
+    gap: 1vw;
+    margin-left: 4vw;
+}
+
+button:active{
+    transform: scale(0.90); /* Slightly reduces size for press effect */
+}
+
+#continueButton {
+    padding: 1vh 1vw;
+    font-size: 1rem;
+    font-family: poppins-semibold;
+    color: white;
+    background-color: rgb(231, 143, 129);
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    display: flex;
+    transition: transform 0.3s ease;
+}
+
+#cancelButton {
+    padding: 1vh 0;
+    font-size: 1rem;
+    font-family: poppins-semibold;
+    background: none;
+    color: #7e7e7e;
+    border: none;
+    cursor: pointer;
+    transition: color 0.3s ease;
+    display: flex;
+}
+
+/**end of mood detection notice**/

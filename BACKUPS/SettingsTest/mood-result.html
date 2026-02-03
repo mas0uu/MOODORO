@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Moodoro: A platform to manage your moods and tasks!">
+    <meta name="keywords" content="mood, settings, report, user">
+    <title>Moodoro</title>
+    <link rel="stylesheet" href="assets/styles/mood-result-styles.css">
+</head>
+
+<body>
+
+    <div id="moodResultWindow" class="window">
+        <div class="mood-result-window-content">
+            
+            <img id="resultPhoto" src="assets/images/woman-2.jpg" alt="mood" class="mood-result-photo">
+            <div class="result-container">
+
+                <h4>Mood Result</h4>
+
+                <img src="assets/images/sample-mood.png" alt="mood-icon" class="mood-result-icon">
+                <div id="output"></div>
+            </div>
+
+        </div>
+            
+            <div class="mr-button-group">  
+                <button id="mr-saveButton" onclick="saveMood()">SAVE</button>
+                <button id="mr-againButton" onclick="captureAgain()">AGAIN</button>
+            </div>
+    </div>
+</body>
+</html>

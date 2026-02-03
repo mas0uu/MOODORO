@@ -1,0 +1,161 @@
+@font-face {
+    font-family: bubblebody;
+    src: url(fonts/font.ttf);
+}
+
+@font-face {
+    font-family: poppins-light;
+    src: url(fonts/Poppins-Light.ttf);
+}
+
+@font-face {
+    font-family: poppins-regular;
+    src: url(fonts/Poppins-Regular.ttf);
+}
+
+@font-face {
+    font-family: poppins-thin;
+    src: url(fonts/Poppins-Thin.ttf);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: bubblebody, poppins-light, poppins-regular, poppins-thin;
+}
+
+body {
+    background: linear-gradient(to bottom, #b7e0ff, #fff5cd);
+    background-attachment: fixed;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.header {
+    position: fixed;
+    top: 5.5%;
+    left: 4.9%;
+}
+
+.moodoro {
+    font-size: 2.5rem;  
+    color: white;
+    font-family: bubblebody;
+}
+
+.login-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+.login-box {
+    background-color: rgba(231, 143, 129, 0.8);
+    box-shadow: 0 0.4vh 0.8vh rgba(0, 0, 0, 0.3);
+    padding: 2vh 1.5vw;
+    border-radius: 20px;
+    width: 30vw;
+    text-align: center;
+}
+
+.login-header {
+    margin-bottom: 15px;
+}
+
+.user-icon {
+    width: 70px;
+    width: 40px;
+    margin-bottom: 0px;
+    border-radius: 50%;
+}
+
+/* ------------------------------------------------- */
+
+hr {
+    border: none;
+    height: 0.1vh;  
+    background-color: white;
+    border-radius: 0.5vh; 
+    margin: 1vh 0;
+}
+
+h2 {
+    color: white;
+    margin-bottom: 1vh;
+    font-family: poppins-light;
+}
+
+.login-form .input-group {
+    position: relative;
+    margin-bottom: 2vh;
+    text-align: left; 
+}
+
+.login-form label {
+    font-size: 1rem;
+    color: white;
+    font-family: poppins-light;
+    margin-bottom: 0.5vh; 
+    display: block; 
+}
+
+.login-form input {
+    width: 100%;
+    padding: 0.8vw;
+    border-radius: 25px;
+    background: transparent; 
+    border: 1.5px solid white; 
+    color: white; 
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.1);
+    font-family: poppins-light;
+}
+
+.login-btn {
+    width: 50%;
+    padding: 0.8vw;
+    background-color: white;
+    border-radius: 20px;
+    border: none;
+    color: rgb(231, 143, 129);
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    font-family: poppins-regular;
+}
+
+.switch {
+    margin-top: 2vh;
+    font-size: 1rem;
+    color: #737373;
+    font-family: poppins-light;
+}
+
+.switch a {
+    color: white;
+    text-decoration: none;
+    font-family: poppins-light;
+}
+
+.switch a:hover {
+    text-decoration: underline;
+}
+
+/* Wrapper for input and icon */
+.input-icon-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+/* Icon styling */
+.input-icon-wrapper .eye-icon {
+    position: absolute;
+    right: 10px; /* Position the icon inside the input field */
+    width: 1.5vw; /* Set size of icon */
+    height: auto;
+    cursor: pointer;
+}

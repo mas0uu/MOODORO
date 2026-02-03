@@ -1,0 +1,361 @@
+@font-face {
+    font-family: bubblebody;
+    src: url(../fonts/font.ttf);
+}
+
+@font-face {
+    font-family: poppins-light;
+    src: url(../fonts/Poppins-Light.ttf);
+}
+
+@font-face {
+    font-family: poppins-regular;
+    src: url(../fonts/Poppins-Regular.ttf);
+}
+
+@font-face {
+    font-family: poppins-thin;
+    src: url(../fonts/Poppins-Thin.ttf);
+}
+
+@font-face {
+    font-family: poppins-semibold;
+    src: url(../fonts/Poppins-SemiBold.ttf);
+}
+
+#reportWindow {
+  display: none;
+}
+
+.report-container {
+  padding: 2vh 1.5vw; 
+  border: 1px solid #888;
+  width: 100%; 
+  max-width: 50vw;  
+  max-height: 95vh;
+  overflow-y: auto; 
+  border-radius: 2vh; 
+  left: 50%; 
+  top: 50%; 
+  transform: translate(-50%, -50%); 
+  margin: auto;
+  background-color: #fefefe;
+  position: absolute;     
+  overflow: auto;
+}
+
+.tab-content {
+  display: flex;
+  align-items: center;  /* Align h6 and hr vertically */
+  justify-content: space-between; /* Ensure space between the elements */
+}
+
+.progress-cards {
+  display: flex;
+  justify-content: space-between;
+  margin: 20px 0;
+}
+
+.progress-card {
+  background-color: #fef8e1;
+  border-radius: 10px;
+  text-align: center;
+  padding: 10px;
+  flex: 1;
+  margin: 0 5px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  justify-content: center;
+  align-items: center;
+  display: flex;
+  flex-direction: column;
+}
+
+.progress-card .icon {
+  width: 3vw;
+  display: block;
+  margin-bottom: 5px;
+  justify-content: center;
+}
+
+.progress-info p:first-child {
+  font-size: 24px;
+  font-weight: bold;
+  font-family: poppins-semibold;
+  color: #737373;
+  margin: 0;
+}
+
+.progress-info p:last-child {
+  font-size: 14px;
+  color: #737373;
+  font-family: poppins-light;
+  margin: 0;
+}
+
+.tab-content h6 {
+  margin: 0;
+  font-family: poppins-semibold;
+  color: #737373;
+}
+
+
+.tab-content hr {
+  border: none;
+  height: 0.1vh;
+  background-color: #ccc;
+  border-radius: 0.5vh;
+  /* Remove max-width to allow it to fill remaining space */
+  flex-grow: 1; /* This makes hr expand to fill space */
+}
+
+
+.mood-tabs {
+  display: flex;
+  justify-content: center;
+  margin: 2vh 0;
+}
+
+.mood-tab {
+  background-color: #fef2d0;
+  color:  #737373;
+  padding: 10px 20px;
+  margin: 0 5px;
+  border: none;
+  border-radius: 20px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.mood-tab.active, .tab-button.active {
+  background-color: #f28b82;
+  color: white;
+}
+
+.tab-buttons {
+  display: flex;
+  border-radius: 20px; /* Rounded corners for the entire container */
+  overflow: hidden;
+  width: fit-content;
+  margin: auto;
+  background-color: #b8e0ff; /* Set default background for the container */
+}
+
+.tab-button {
+  flex: 1;
+  padding: 10px 20px;
+  text-align: center;
+  cursor: pointer;
+  font-weight: bold;
+  border: none;
+  outline: none;
+  width: 8vw;
+}
+
+.tab-button.active {
+  background-color: #f28b82; /* Active tab background color */
+  color: white; /* Active tab text color */
+}
+
+.tab-button:not(.active) {
+  background-color: transparent; /* Inactive tabs have transparent background */
+  color: #737373; /* Inactive tab text color */
+}
+
+/* Add a smoother transition for background color changes */
+.tab-button, .mood-tab {
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+
+.filter-section {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 20px 0;
+  gap: 2vw;
+}
+
+.filter-button {
+  background-color: #f28b82;
+  color: white;
+  padding: 1vh 0.5vw;
+  width: 7vw;
+  border: none;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  cursor: pointer;
+  align-items: center;
+  display: inline-block;
+}
+
+.filter-date {
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  padding: 3px;
+  margin-left: 5px;
+  font-size: 0.9rem;
+  font-family: poppins-light;
+  color: #737373;
+  width: 60%;
+  align-items: center;
+  display: inline-block;
+}
+
+.filter-section label {
+  font-family: poppins-regular;
+  color: #737373;
+  font-size: 1rem;
+}
+
+.detail-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 10px;
+  border-radius: 100px;
+}
+
+.detail-table th,
+.detail-table td {
+  border: 0.5px solid #ccc;
+  text-align: center;
+  padding: 10px;
+  font-size: 1rem;
+  font-family: poppins-regular;
+}
+
+.detail-table th {
+  background-color: #f3f3f3;
+  font-size: 1rem;
+  font-family: poppins-semibold;
+  color: #737373;
+}
+
+.no-data {
+  font-size: 14px;
+  color: #777;
+  text-align: center;
+}
+
+.tab {
+  padding: 10px;
+  cursor: pointer;
+  display: inline-block;
+}
+
+.tab.active {
+  background-color: #007BFF;
+  color: white;
+}
+
+.content {
+  display: none;
+}
+
+.content.active {
+  display: block;
+}
+
+
+
+
+
+
+/* Media Queries for Responsiveness */
+@media (max-width: 1024px) {
+  .report-container {
+    max-width: 80vw; /* Increase width for small screens */
+    padding: 2vh 2vw;
+  }
+
+  .progress-cards {
+    width: 25vw; 
+    flex-direction: row;
+    gap: 7px;
+    justify-content: center;
+    margin: 20px auto;  
+  }
+
+  .progress-card {
+    margin: 10px 0;
+    flex: none;
+    width: 100%;
+  }
+
+  .tab-content {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .mood-tabs {
+    flex-direction: row;
+    margin: 2vh 0;
+  }
+
+  .tab-button {
+        font-size: 0.9rem;
+    width: 100%; /* Make tabs full-width on small screens */
+    padding: 0.5vh 2vw;
+  }
+
+  .filter-section {
+    flex-direction: row;
+    align-items: flex-start;
+  }
+
+  .filter-button {
+    width: 10vw;
+    padding: 0.7vh 1vw;
+  }
+
+  .detail-table th, .detail-table td {
+    font-size: 0.9rem;
+    padding: 8px;
+  }
+}
+
+
+/* For screens smaller than 480px (Mobile Devices) */
+@media (max-width: 480px) {
+  .report-container {
+    max-width: 90vw; /* Full width on very small screens */
+    padding: 2vh 3vw;
+  }
+
+  .progress-cards {
+    width: 28vw; /* Make icons bigger on small screens */
+    flex-direction: row;
+    gap: 7px;
+    justify-content: center;
+    margin: 20px auto;  
+  }
+
+  .progress-info p:first-child {
+    font-size: 20px; /* Adjust font size for small screens */
+  }
+
+  .progress-info p:last-child {
+    font-size: 12px;
+  }
+
+  .tab-button {
+    font-size: 0.9rem;
+    padding: 0.5vh 2vw;
+  }
+
+  .filter-button {
+    width: 18vw;
+    font-size: 0.6rem;
+    padding: 0.5vh 1vw;
+    margin-top: 0.5vh;
+  }
+
+  .filter-date {
+    width: 80%;
+    font-size: 0.7rem;
+  }
+
+  .detail-table th, .detail-table td {
+    font-size: 0.8rem;
+    padding: 6px;
+  }
+}

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Moodoro: A platform to manage your moods and tasks!">
+    <meta name="keywords" content="mood, settings, report, user">
+    <title>Moodoro</title>
+    <link rel="stylesheet" href="assets/styles/mood-warning-styles.css">
+</head>
+
+<body>
+
+    <div id="moodWarningWindow" class="window" >
+        <div class="mood-warning-window-content">
+            <h2>WARNING!</h2>
+            <h3>Are you sure you want to cancel this session? Moodoro won't function unless you proceed.</h3>
+
+                <div class="mw-button-group">  
+                    <button id="mw-saveButton" onclick="cancelExit()">GO BACK</button>
+                    <button id="mw-dontsaveButton" onclick="continueToMainPage()">EXIT</button>
+                </div>
+        </div>
+    </div>
+
+<script>
+    function cancelExit() {
+        document.getElementById('moodWarningWindow').style.display = 'none';
+        document.getElementById('moodDNContainer').style.display = 'block';
+        console.log('Mood Detection Notice re-displayed');
+    }
+
+    function continueToMainPage() {
+        window.location.href = "main.php";
+        console.log('Redirecting to Main Page');
+    }
+</script>
+    
+</body>
+</html>

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Moodoro: A platform to manage your moods and tasks!">
+    <meta name="keywords" content="mood, settings, report, user">
+    <title>Moodoro</title>
+    <link rel="stylesheet" href="assets/styles/mood-capture-styles.css">
+</head>
+
+<body>
+
+    <div id="moodCaptureWindow" class="window">
+        <div class="mood-capture-window-content">
+            <h2>Mood Tracker</h2>
+            <img src="assets/images/woman.jpg" alt="mood" class="mood-capture-photo">
+
+            <div class="mood-capture-options-container">
+                    
+                    <div class="cancel-option">
+                        <button id="mc-cancelButton" onclick="cancelCapture()">CANCEL</button>
+                    </div>
+
+                    <div class="capture-option">  
+                            <img src="assets/images/capture.png" alt="mood" class="capture-icon" onclick="captureMood()"> 
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+    
+</body>
+
+<script>
+    // Cancel mood capture and return to the main page
+    function cancelCapture() { 
+        window.location.href = "main.php";  
+    }
+
+    // Show the Mood Initial Result pop-up
+    function captureMood() {
+        document.getElementById('moodCaptureWindow').style.display = 'none'; // Hide the mood capture window
+        document.getElementById('moodResultWindow').style.display = 'block'; // Show the mood result pop-up
+    }
+</script>
+</html>
+

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Moodoro: A platform to manage your moods and tasks!">
+    <meta name="keywords" content="mood, settings, report, user">
+    <title>Moodoro</title>
+    <link rel="stylesheet" href="assets/styles/mood-retake.css">
+    <link rel="stylesheet" href="assets/styles/mood-warning-styles.css">
+</head>
+
+<body>
+
+    <div id="moodRetakeContainer" class="window">
+        <div class="moodRetake-window-content">
+            <h2>Retake Start Mood Notice</h2>
+            <h3>The current Pomodoro task wasn't completed as expected. You can either retake the mood check or keep your previous result. If you choose to retake, we’ll use the new mood to personalize your experience. Otherwise, we’ll continue with your existing mood.</h3>
+
+            <!-- Container for both options and buttons -->
+            <div class="moodRetake-options-container">
+                    <div class="mRetake-button-group">  
+                        <button id="mRetake-continueButton" onclick="checkCameraPermission1()">RETAKE</button>
+                        <button id="mRetake-cancelButton" onclick="previousMood1()">USE PREVIOUS MOOD</button>
+                    </div>
+            </div>
+
+        </div>
+    </div>
+
+<script>
+    function checkCameraPermission1() {
+        // Request camera access
+        navigator.mediaDevices.getUserMedia({ video: true })
+            .then((stream) => {
+                // Stop the video stream to release the camera
+                stream.getTracks().forEach(track => track.stop());
+                
+                // Allow user to proceed
+                continueToMoodCapture1();
+            })
+            .catch((error) => {
+                // Display an error message
+                alert("Camera access is required to proceed. Please enable camera permissions.");
+            });
+    }
+
+    function continueToMoodCapture1() {
+        startVideo();
+        // Hide Mood Detection Notice
+        document.getElementById('moodRetakeContainer').style.display = 'none';
+
+        // Show Mood Capture window
+        document.getElementById('moodCaptureWindow').style.display = 'block';
+        video.style.display = "block";  // Show video feed
+        captureButton.style.display = "block";  // Show capture button    
+    }
+
+
+    function previousMood1() {
+        document.getElementById('moodRetakeContainer').style.display = 'none';
+        toggleTimer();
+    }
+</script>
+
+</html>

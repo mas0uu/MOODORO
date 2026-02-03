@@ -1,0 +1,245 @@
+/* Import custom fonts */
+@font-face {
+    font-family: bubblebody;
+    src: url(../fonts/font.ttf);
+}
+
+@font-face {
+    font-family: poppins-light;
+    src: url(../fonts/Poppins-Light.ttf);
+}
+
+@font-face {
+    font-family: poppins-regular;
+    src: url(../fonts/Poppins-Regular.ttf);
+}
+
+@font-face {
+    font-family: poppins-thin;
+    src: url(../fonts/Poppins-Thin.ttf);
+}
+
+/* Resetting all elements */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: bubblebody, poppins-light, poppins-regular, poppins-thin;
+}
+
+/* Body */
+body {
+    background: linear-gradient(to bottom, #b7e0ff, #fff5cd);
+    background-attachment: fixed;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 0 10px; /* Added padding for mobile devices */
+}
+
+/* Header */
+.header {
+    position: fixed;
+    top: 5.5%;
+    left: 4.9%;
+}
+
+.moodoro {
+    font-size: clamp(1.8rem, 3vw, 2.5rem);  
+    color: white;
+    font-family: bubblebody;
+}
+
+/* Login container (centers the login box) */
+.login-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+/* Login box */
+.login-box {
+    background-color: rgba(231, 143, 129, 0.8);
+    box-shadow: 0 0.4vh 0.8vh rgba(0, 0, 0, 0.3);
+    padding: 2vh 1.5vw;
+    border-radius: 20px;
+    width: 30vw; /* Default width */
+    text-align: center;
+}
+
+/* Login box header */
+.login-header {
+    margin-bottom: 15px;
+}
+
+.user-icon {
+    width: clamp(2rem,4vw,4rem);
+    height: auto;
+    margin-bottom: 0px;
+    border-radius: 50%;
+}
+
+/* Horizontal line */
+hr {
+    border: none;
+    height: 0.1vh;  
+    background-color: white;
+    border-radius: 0.5vh; 
+    margin: 1vh 0;
+}
+
+/* Heading (Login text) */
+h2 {
+    color: white;
+    margin-bottom: 1vh;
+    font-family: poppins-light;
+}
+
+/* Input group styles */
+.login-form .input-group {
+    position: relative;
+    margin-bottom: 2vh;
+    text-align: left;
+}
+
+/* Labels */
+.login-form label {
+    font-size: clamp(0.9rem, 2vw, 1rem);  
+    color: white;
+    font-family: poppins-light;
+    margin-bottom: 0.5vh; 
+    display: block; 
+}
+
+
+/* Input fields */
+.login-form input {
+    width: 100%;
+    padding: 0.8vw;
+    border-radius: 25px;
+    background: transparent; 
+    border: 1.5px solid white; 
+    color: white; 
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.1);
+    font-family: poppins-light;
+}
+
+.login-form input:focus,
+.login-form select:focus {
+    outline: none;
+    box-shadow: 0 0 5px rgba(0, 150, 255, 0.5);
+}
+
+/* Login button */
+.login-btn {
+    width: 50%;
+    padding: 0.8vw;
+    background-color: white;
+    border-radius: 20px;
+    border: none;
+    color: rgb(231, 143, 129);
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    font-family: poppins-regular;
+}
+
+/* Switch text (Create account link) */
+.switch {
+    margin-top: 2vh;
+    font-size: clamp(0.9rem, 2vw, 1.1rem);
+    color: #737373;
+    font-family: poppins-light;
+}
+
+.switch a {
+    color: white;
+    text-decoration: none;
+    font-family: poppins-light;
+}
+
+.switch a:hover {
+    text-decoration: underline;
+}
+
+/* Wrapper for input and icon */
+.input-icon-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+/* Eye icon inside the password field */
+.input-icon-wrapper .eye-icon {
+    position: absolute;
+    right: 10px;
+    width: clamp(1.3rem, 2.2vw, 1.5rem);
+    height: auto;
+    cursor: pointer;
+}
+
+/* Media Queries for responsiveness */
+
+@media (max-width: 1200px) {
+    /* For tablet devices and smaller screens */
+    .login-box {
+        width: 35vw; /* Adjust width for medium screens */
+    }
+}
+
+@media (max-width: 768px) {
+    /* For tablets and smaller screens */
+    .login-box {
+        width: 60vw; /* Adjust width for tablet screens */
+        padding: 3vh 2vw;
+    }
+
+    .login-btn {
+        width: 60%; /* Make the login button slightly wider */
+    }
+
+    h2 {
+        font-size: 1.4rem; /* Slightly smaller font size */
+    }
+
+    .login-form input {
+        padding: 2vw;
+    }
+
+}
+
+@media (max-width: 480px) {
+    /* For mobile screens */
+
+    .header {
+        position: fixed;
+        top: 5.5%;
+        left: 10%;
+    }
+
+    .login-box {
+        width: 80vw; /* Adjust width for mobile devices */
+        padding: 2vh 4vw;
+    }
+
+    .login-header {
+        margin: 1vh auto;
+    }
+
+    .login-btn {
+        width: 70%; /* Wider login button for mobile */
+        font-size: 1rem;
+        padding: 2vw;
+    }
+
+    h2 {
+        font-size: 1.2rem; /* Adjust heading font size */
+    }
+
+    .login-form input {
+        padding: 3vw;
+        font-size: 0.9rem; /* Smaller input text */
+    }
+}

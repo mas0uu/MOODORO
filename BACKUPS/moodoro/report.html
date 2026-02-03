@@ -1,0 +1,108 @@
+<link rel="stylesheet" href="assets/styles/report-styles.css">
+<script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="assets/script/report-script.js"></script>
+
+<div id="reportWindow" class="window">
+
+  <div class="report-container">
+    <span class="close" onclick="closeWindow('reportWindow')">
+      <img src="assets/images/close.png" alt="Close" class="close-icon">
+    </span>
+
+    <div class="tab-buttons">
+      <button class="tab-button active" id="summary-tab">Summary</button>
+      <button class="tab-button" id="detail-tab">Detail</button>
+    </div>
+    <!-- Summary Tab Content -->
+    <div class="tab-content" id="summary-content">
+
+        <h6>Progress Report</h6>
+        <hr />
+      
+        <div class="progress-cards">
+          <div class="progress-card">
+            <img src="assets/images/hours-focused-icon.png" alt="hours focused" class="icon">
+            <div class="progress-info">
+              <p>0</p>
+              <p>Hours Focused</p>
+            </div>
+          </div>
+          
+          <div class="progress-card">
+            <img src="assets/images/days-accessed-icon.png" alt="days accessed" class="icon">
+            <div class="progress-info">
+              <p>0</p>
+              <p>Days Accessed</p>
+            </div>
+          </div>
+
+          <div class="progress-card">
+            <img src="assets/images/day-streak-icon.png" alt="day streak" class="icon">
+            <div class="progress-info">
+              <p>0</p>
+              <p>Day Streak</p>
+            </div>
+          </div>
+        </div>
+
+          <h6>Mood Summary</h6>
+          <hr>
+              
+            <div class="mood-tabs">
+                <button class="mood-tab active" id="daily-tab">Daily</button>
+                <button class="mood-tab" id="weekly-tab">Weekly</button>
+                <button class="mood-tab" id="monthly-tab">Monthly</button>
+            </div>
+
+            <!-- Mood chart containers for Daily, Weekly, Monthly -->
+            <div class="mood-chart" id="daily-chart" style="display: none;"></div>
+            <div class="mood-chart" id="weekly-chart" style="display: none;"></div>
+            <div class="mood-chart" id="monthly-chart" style="display: none;"></div>
+    </div>
+    
+  <!-- Detail Tab Content -->
+  <div class="tab-content" id="detail-content" style="display: none;">
+    <h6>Mood Detail</h6>
+    <hr>
+
+    <!-- Filter Section -->
+    <form id="detail-form">
+      <div class="filter-section">
+        <button class="filter-button">🔍  Filter</button>
+        
+        <label>
+          Start Date:
+          <input type="datetime-local" name="start_date" class="filter-date">
+        </label>
+
+        <label>
+          End Date:
+          <input type="datetime-local" name="end_date" class="filter-date">
+        </label>
+      </div>
+    </form>
+    
+
+    <!-- Mood Detail Table -->
+      <table class="table detail-table">
+        <thead>
+          <tr>
+            <th>TASK</th>
+            <th>START MOOD</th>
+            <th>END MOOD</th>
+            <th>DATE STARTED</th>
+            <th>DATE ENDED</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td colspan="5" class="no-data">No data available</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+

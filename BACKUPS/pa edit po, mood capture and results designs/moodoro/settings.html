@@ -1,0 +1,76 @@
+<link rel="stylesheet" href="assets/styles/settings-styles.css">
+<script src="assets/script/settings-script.js"></script>
+
+
+
+<div id="settingsWindow" class="window">
+    <div class="window-content">
+        <span class="close" onclick="closeWindow('settingsWindow')">
+            <img src="assets/images/close.png" alt="Close" class="close-icon">
+        </span>
+        
+        <h3>Settings</h3>
+        <hr>
+        
+        <div class="settings-container">
+                
+                <h4>TIMER</h4>
+                <h5>Customize Your Pomodoro</h5>
+                        
+                <div class="settings-options">
+                    <div class="setting-item">
+                        <p>Pomodoro</p>
+                        <select id="work-interval" class="time-select">
+                            <option value="0.15">0.15</option>
+                            <option value="25">25</option>
+                            <option value="30">30</option>
+                            <option value="45">45</option>
+                            <option value="60">60</option>
+                        </select>
+
+                    </div>
+
+                    <div class="setting-item">
+                        <p>Short Break</p>    
+                        <select id="short-break" class="time-select">
+                            <option value="0.05">0.05</option>
+                            <option value="5">5</option>
+                            <option value="6">6</option>
+                            <option value="7">7</option>
+                            <option value="8">8</option>
+                            <option value="9">9</option>
+                            <option value="10">10</option>
+                        </select>
+
+                    </div>
+
+                    <div class="setting-item">
+                        <p>Long Break</p>
+                        <select id="long-break" class="time-select">
+                            <option value="0.1">0.1</option>
+                            <option value="15">15</option>
+                            <option value="20">20</option>
+                            <option value="30">30</option>
+                        </select>
+
+                    </div>
+                </div>
+                
+                <h4> VISUAL STYLE </h4> 
+                <h5 class="vs-label">Choose Your Theme</h5>
+                    
+                    <div class="color-boxes">
+                        <div class="color-box theme-1"></div>
+                        <div class="color-box theme-2"></div>
+                        <div class="color-box theme-3"></div>
+                        <div class="color-box theme-4"></div>
+                        <div class="color-box theme-5"></div>
+                    </div>
+
+                    <div class="changes-button-container">
+                        <button id="applyChangesButton4" class ="apply-changes-btn">Apply Changes</button>
+                        <button id="resetChangesButton4" class ="reset-changes-btn">Reset</button>
+                    </div> 
+        </div>
+    </div>
+</div>

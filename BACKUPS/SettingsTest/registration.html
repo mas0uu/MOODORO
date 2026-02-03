@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Moodoro: A platform to manage your moods and tasks!">
+    <meta name="keywords" content="mood, settings, report, user">
+    <title>Moodoro - Register</title>
+    <link rel="stylesheet" href="assets/styles/registration-styles.css">
+    <style>
+        .error-message {
+            color: red;
+            font-family: poppins-light;
+            font-size: 14px;
+            margin-top: 5px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="header"> 
+        <div class="moodoro">moodoro</div> 
+    </div>
+    
+    <div class="registration-container">
+        <div class="registration-form">
+            <h2>Registration</h2>
+            <hr>
+            <h3 class="person">
+                <img src="assets/images/logreg-icon.png" alt="User Icon" class="user-icon">
+                Personal Information
+            </h3>
+
+
+            <form action="./assets/php/registration.php" method="POST" id="registrationForm" onsubmit="return validateForm();">
+                <div class="personal-info">
+                    <div class="forms">
+                        <label for="last_name">Last Name</label>
+                        <input type="text" id="last_name" name="last_name" required>
+                    </div>
+
+                    <div class="forms">
+                        <label for="first_name">First Name</label>
+                        <input type="text" id="first_name" name="first_name" required>
+                    </div>
+
+                    <div class="forms">
+                        <label for="middle_name">Middle Name</label>
+                        <input type="text" id="middle_name" name="middle_name">
+                    </div>
+                </div>
+
+                <div class="forms">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" name="email" required>
+                    <span id="emailError" class="error-message" style="display: none;"></span>
+                </div>
+
+                <div class="forms">
+                    <label for="password">Password</label>
+                    <span id="password-warning" class="error-message">Passwords do not match.</span>
+                    <div class="input-icon-wrapper">
+                        <input type="password" id="password" name="password" required>
+                        <img src="assets/images/eye-icon-hidden-w.png" class="eye-icon" onclick="togglePasswordVisibility('password', this)">
+                    </div>
+                </div>
+
+                <div class="forms">
+                    <label for="confirmPassword">Confirm Password</label>
+                    <div class="input-icon-wrapper">
+                        <input type="password" id="confirmPassword" name="confirm_password" required>
+                        <img src="assets/images/eye-icon-hidden-w.png" class="eye-icon" onclick="togglePasswordVisibility('confirmPassword', this)">
+                    </div>
+                </div>
+
+                <button type="submit" name="register" class="submit-btn">Register</button>
+            </form>
+
+            <p class="switch">Have an Account? <a href="login.html">Login</a></p>
+        </div>
+    </div>
+    <script src="./assets/script/registration.js"></script>
+</body>
+</html>
